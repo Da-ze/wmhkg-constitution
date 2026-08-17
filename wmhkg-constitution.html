@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>香港維基媒體用戶組章程 Constitution of the Wikimedia Community User Group Hong Kong</title>
+  <style>
+    :root {
+      --ink: #000;
+      --rule: #000;
+      --faint: #8a8a8a;
+      --paper: #fff;
+      --zh: "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", PMingLiU, MingLiU, serif;
+      --en: "Times New Roman", "Liberation Serif", "Noto Serif CJK TC", PMingLiU, Georgia, serif;
+      --ui: "Noto Sans CJK HK", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --base: 10.5pt;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #e9e7e2;
+      color: var(--ink);
+      font-family: var(--en);
+      font-size: var(--base);
+      line-height: 1.5;
+    }
+
+    .sheet {
+      max-width: 1180px;
+      margin: 24px auto 60px;
+      background: var(--paper);
+      padding: 34mm 20mm 24mm;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+    }
+
+    /* --- running head + foot (repeat on every printed page) ------------- */
+    .runhead,
+    .runfoot {
+      position: fixed;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--ink);
+      padding: 0 20mm;
+      z-index: 5;
+      background: var(--paper);
+    }
+
+    .runhead {
+      top: 0;
+      height: 22mm;
+      align-items: flex-end;
+      padding-bottom: 2mm;
+      border-bottom: .4pt solid var(--rule);
+    }
+
+    .runfoot {
+      bottom: 0;
+      height: 16mm;
+      align-items: flex-start;
+      padding-top: 2mm;
+      color: var(--faint)
+    }
+
+    .runhead .zh,
+    .runfoot .zh {
+      font-family: var(--zh)
+    }
+
+    @media screen {
+
+      .runhead,
+      .runfoot {
+        display: none
+      }
+    }
+
+    /* --- title page ---------------------------------------------------- */
+    .titlepage {
+      text-align: center;
+      padding: 6mm 0 10mm;
+      border-bottom: 1.6pt solid var(--rule);
+      margin-bottom: 9mm
+    }
+
+    .titlepage .zh-title {
+      font-family: var(--zh);
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: .28em;
+      margin: 0 0 4mm
+    }
+
+    .titlepage .en-title {
+      font-family: var(--en);
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: .02em;
+      margin: 0 0 7mm
+    }
+
+    .titlepage .status {
+      font-size: 9.5pt;
+      color: var(--ink)
+    }
+
+    .titlepage .status .zh {
+      font-family: var(--zh)
+    }
+
+    .titlepage .rulepair {
+      border-top: .5pt solid var(--rule);
+      width: 46%;
+      margin: 6mm auto 5mm
+    }
+
+    /* --- contents ------------------------------------------------------ */
+    .toc {
+      margin-bottom: 10mm
+    }
+
+    .toc h2 {
+      text-align: center;
+      font-size: 12pt;
+      letter-spacing: .2em;
+      margin: 0 0 6mm
+    }
+
+    .toc h2 .zh {
+      font-family: var(--zh);
+      display: block;
+      font-size: 13pt;
+      margin-bottom: 1mm
+    }
+
+    .toc .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16mm
+    }
+
+    .toc .lbl {
+      font-size: 8.5pt;
+      color: var(--faint);
+      border-bottom: .4pt solid var(--rule);
+      padding-bottom: 1mm;
+      margin-bottom: 3mm
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .toc li {
+      display: flex;
+      gap: 4mm;
+      margin: .9mm 0;
+      font-size: 9.5pt
+    }
+
+    .toc li .n {
+      min-width: 9mm;
+      text-align: right;
+      flex: none
+    }
+
+    .toc .parthead {
+      font-weight: 700;
+      margin: 4mm 0 1.5mm;
+      font-size: 9.5pt
+    }
+
+    .toc .zhcol,
+    .toc .zhcol .parthead {
+      font-family: var(--zh)
+    }
+
+    .toc a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .toc a:hover {
+      text-decoration: underline
+    }
+
+    /* --- part / division headings -------------------------------------- */
+    .part {
+      page-break-before: always;
+      margin: 0 0 7mm
+    }
+
+    .part:first-of-type {
+      page-break-before: avoid
+    }
+
+    .part-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16mm;
+      text-align: center;
+      margin: 8mm 0 6mm
+    }
+
+    .part-head .zh {
+      font-family: var(--zh);
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: .22em
+    }
+
+    .part-head .en {
+      font-family: var(--en);
+      font-size: 12.5pt;
+      font-weight: 700
+    }
+
+    .part-head .kicker {
+      display: block;
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: .3em;
+      margin-bottom: 2mm
+    }
+
+    /* --- article ------------------------------------------------------- */
+    .art {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16mm;
+      margin: 0 0 6.5mm;
+      page-break-inside: auto
+    }
+
+    .art>.col {
+      min-width: 0
+    }
+
+    .col.zh {
+      font-family: var(--zh);
+      line-height: 1.72
+    }
+
+    .col.en {
+      font-family: var(--en);
+      line-height: 1.52
+    }
+
+    .art h3 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      margin: 0 0 2.2mm;
+      page-break-after: avoid
+    }
+
+    .art h3 .anum {
+      display: inline-block;
+      min-width: 9mm
+    }
+
+    h4.sh {
+      font-size: 10.5pt;
+      font-weight: 700;
+      font-style: italic;
+      margin: 3.5mm 0 1.8mm;
+      page-break-after: avoid
+    }
+
+    .col.zh h4.sh {
+      font-family: var(--zh)
+    }
+
+    p.p {
+      margin: 0 0 1.6mm;
+      text-align: justify;
+      text-justify: inter-ideograph
+    }
+
+    p.p.num {
+      padding-left: 9mm;
+      text-indent: -9mm
+    }
+
+    p.p.top {
+      padding-left: 18mm;
+      text-indent: -8mm
+    }
+
+    p.p.sub1 {
+      padding-left: 21mm;
+      text-indent: -9mm
+    }
+
+    p.p.sub2 {
+      padding-left: 27mm;
+      text-indent: -9mm
+    }
+
+    p.p .mk {
+      display: inline-block;
+      min-width: 9mm;
+      text-indent: 0
+    }
+
+    .col.zh p.p.num {
+      padding-left: 9mm;
+      text-indent: -9mm
+    }
+
+    .col.zh p.p.top {
+      padding-left: 18mm;
+      text-indent: -8mm
+    }
+
+    .col.zh p.p .mk {
+      min-width: 9mm
+    }
+
+    /* --- tables -------------------------------------------------------- */
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2mm 0 3mm;
+      font-size: 9pt
+    }
+
+    .tbl th,
+    .tbl td {
+      border: .4pt solid var(--rule);
+      padding: 1.4mm 2mm;
+      vertical-align: top;
+      text-align: left
+    }
+
+    .tbl th {
+      font-weight: 700;
+      background: #f2f1ee
+    }
+
+    .col.zh .tbl {
+      font-family: var(--zh)
+    }
+
+    /* --- guidance notes (not part of the instrument) -------------------- */
+    .note {
+      grid-column: 1 / -1;
+      border-left: 2.2pt solid var(--faint);
+      margin: 1mm 0 4mm;
+      padding: 1.5mm 0 1.5mm 4mm;
+      font-size: 8.8pt;
+      color: #3a3a3a;
+      font-style: italic;
+      page-break-inside: avoid
+    }
+
+    .note::before {
+      content: "Note — not part of this Constitution 註釋（並非本《章程》的一部分）";
+      display: block;
+      font-style: normal;
+      font-size: 7.6pt;
+      letter-spacing: .05em;
+      color: var(--faint);
+      margin-bottom: 1mm;
+      font-family: var(--ui)
+    }
+
+    /* --- appendices ---------------------------------------------------- */
+    .appendix .art {
+      display: block
+    }
+
+    .appendix .flat {
+      font-family: var(--en)
+    }
+
+    .appendix .flat .tbl {
+      font-size: 9pt
+    }
+
+    .preface {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16mm;
+      border-top: .4pt solid var(--rule);
+      border-bottom: .4pt solid var(--rule);
+      padding: 3mm 0;
+      margin: 0 0 8mm;
+      font-size: 9pt;
+      color: #333
+    }
+
+    .preface p {
+      margin: 0 0 1.5mm
+    }
+
+    body.only-zh .preface,
+    body.only-en .preface {
+      grid-template-columns: 1fr
+    }
+
+    /* --- language switching ------------------------------------------- */
+    body.only-zh .col.en,
+    body.only-zh .part-head .en,
+    body.only-zh .toc .encol {
+      display: none
+    }
+
+    body.only-en .col.zh,
+    body.only-en .part-head .zh,
+    body.only-en .toc .zhcol {
+      display: none
+    }
+
+    body.only-zh .art,
+    body.only-en .art,
+    body.only-zh .part-head,
+    body.only-en .part-head,
+    body.only-zh .toc .cols,
+    body.only-en .toc .cols {
+      grid-template-columns: 1fr
+    }
+
+    /* --- print --------------------------------------------------------- */
+    @page {
+      size: A4 landscape;
+      margin: 22mm 16mm 18mm
+    }
+
+    @media print {
+      body {
+        background: #fff
+      }
+
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none
+      }
+
+      .art {
+        page-break-inside: auto
+      }
+
+      .note {
+        page-break-inside: avoid
+      }
+
+      h3,
+      h4.sh {
+        page-break-after: avoid
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="runhead"><span class="zh">香港維基媒體用戶組章程</span><span>Constitution of the Wikimedia Community User Group Hong
+      Kong</span>
+  </div>
+  <div class="sheet">
+    <div class="titlepage">
+      <h1 class="zh-title">香港維基媒體用戶組章程</h1>
+      <h1 class="en-title">Constitution of the Wikimedia Community User Group Hong Kong</h1>
+    </div>
+    <div class="rulepair"></div>
+    <div class="status">Adopted by special resolution on 14 June 2021; Amended by special resolution on [date]</div>
+    <div class="status">於2021年6月14日經特別決議通過；於[日期]經特別決議修訂</div>
+  </div>
+  <div class="preface">
+    <!-- <div class="col zh"><p><strong> Sample </strong></p></div> -->
+    <!-- <div class="col en"><p><strong> Sample </strong></p></div> -->
+  </div>
+  <div class="toc">
+    <h2><span class="zh">目錄</span>CONTENTS</h2>
+    <div class="cols">
+      <div class="zhcol">
+        <div class="lbl">條次</div>
+        <ul>
+          <li class="parthead">第1部 — 導言</li>
+          <li><span class="n">1.</span><a href="#a1">名稱及身分</a></li>
+          <li><span class="n">2.</span><a href="#a2">釋義</a></li>
+          <li><span class="n">3.</span><a href="#a3">宗旨</a></li>
+          <li><span class="n">4.</span><a href="#a4">權力</a></li>
+          <li><span class="n">5.</span><a href="#a5">款項及財產的用途</a></li>
+          <li><span class="n">6.</span><a href="#a6">向成員及理事作出的付款</a></li>
+          <li><span class="n">7.</span><a href="#a7">成員的法律責任</a></li>
+          <li><span class="n">8.</span><a href="#a8">解散</a></li>
+          <li><span class="n">9.</span><a href="#a9">修改本《章程》</a></li>
+          <li><span class="n">10.</span><a href="#a10">標題、註釋及語文</a></li>
+          <li class="parthead">第2部 — 成員</li>
+          <li><span class="n">11.</span><a href="#a11">誰可成為成員</a></li>
+          <li><span class="n">12.</span><a href="#a12">申請加入</a></li>
+          <li><span class="n">13.</span><a href="#a13">成員的權利</a></li>
+          <li><span class="n">14.</span><a href="#a14">會費</a></li>
+          <li><span class="n">15.</span><a href="#a15">成員身分的終止</a></li>
+          <li><span class="n">16.</span><a href="#a16">暫停及除去成員身分</a></li>
+          <li><span class="n">17.</span><a href="#a17">成員登記冊</a></li>
+          <li class="parthead">第3部 — 成員大會</li>
+          <li><span class="n">18.</span><a href="#a18">周年成員大會</a></li>
+          <li><span class="n">19.</span><a href="#a19">召開其他成員大會</a></li>
+          <li><span class="n">20.</span><a href="#a20">成員大會的通知</a></li>
+          <li><span class="n">21.</span><a href="#a21">出席及發言</a></li>
+          <li><span class="n">22.</span><a href="#a22">法定人數</a></li>
+          <li><span class="n">23.</span><a href="#a23">主持</a></li>
+          <li><span class="n">24.</span><a href="#a24">延期</a></li>
+          <li><span class="n">25.</span><a href="#a25">表決</a></li>
+          <li><span class="n">26.</span><a href="#a26">委任代表</a></li>
+          <li><span class="n">27.</span><a href="#a27">修訂提出的決議</a></li>
+          <li><span class="n">28.</span><a href="#a28">成員書面決議</a></li>
+          <li class="parthead">第4部 — 理事</li>
+          <li><span class="n">29.</span><a href="#a29">理事會、人數及任期</a></li>
+          <li><span class="n">30.</span><a href="#a30">理事的權力</a></li>
+          <li><span class="n">31.</span><a href="#a31">轉授權力及委員會</a></li>
+          <li><span class="n">32.</span><a href="#a32">理事會議</a></li>
+          <li><span class="n">33.</span><a href="#a33">法定人數及主持</a></li>
+          <li><span class="n">34.</span><a href="#a34">理事如何作出決定</a></li>
+          <li><span class="n">35.</span><a href="#a35">利益衝突</a></li>
+          <li><span class="n">36.</span><a href="#a36">其他職務及與本用戶組的交易</a></li>
+          <li><span class="n">37.</span><a href="#a37">停任理事</a></li>
+          <li><span class="n">38.</span><a href="#a38">期中空缺</a></li>
+          <li><span class="n">39.</span><a href="#a39">決定紀錄</a></li>
+          <li><span class="n">40.</span><a href="#a40">作為的有效性</a></li>
+          <li><span class="n">41.</span><a href="#a41">其他規則</a></li>
+          <li class="parthead">第5部 — 選舉</li>
+          <li><span class="n">42.</span><a href="#a42">選舉的舉行時間</a></li>
+          <li><span class="n">43.</span><a href="#a43">選舉及監察委員會</a></li>
+          <li><span class="n">44.</span><a href="#a44">投票及參選資格</a></li>
+          <li><span class="n">45.</span><a href="#a45">選舉程序</a></li>
+          <li><span class="n">46.</span><a href="#a46">如選舉未有按時展開</a></li>
+          <li><span class="n">47.</span><a href="#a47">候選人不足或沒有候選人</a></li>
+          <li><span class="n">48.</span><a href="#a48">看守理事</a></li>
+          <li class="parthead">第6部 — 款項、財產及帳目</li>
+          <li><span class="n">49.</span><a href="#a49">並無經常收入</a></li>
+          <li><span class="n">50.</span><a href="#a50">財政年度及紀錄</a></li>
+          <li><span class="n">51.</span><a href="#a51">款項的存放</a></li>
+          <li><span class="n">52.</span><a href="#a52">撥款及指定用途款項</a></li>
+          <li><span class="n">53.</span><a href="#a53">支出的批准</a></li>
+          <li><span class="n">54.</span><a href="#a54">年度帳目及審查</a></li>
+          <li><span class="n">55.</span><a href="#a55">財產、合約及簽署</a></li>
+          <li><span class="n">56.</span><a href="#a56">休眠狀態</a></li>
+          <li><span class="n">57.</span><a href="#a57">規模增長時的處理</a></li>
+          <li class="parthead">第7部 — 其他規則</li>
+          <li><span class="n">58.</span><a href="#a58">秘書</a></li>
+          <li><span class="n">59.</span><a href="#a59">通知的發送方式</a></li>
+          <li><span class="n">60.</span><a href="#a60">成員可查閱的資料</a></li>
+          <li><span class="n">61.</span><a href="#a61">對理事及義工的保障</a></li>
+          <li><span class="n">62.</span><a href="#a62">爭議</a></li>
+          <li class="parthead">附錄甲 — 快速索引</li>
+        </ul>
+      </div>
+      <div class="encol">
+        <div class="lbl">Article</div>
+        <ul>
+          <li class="parthead">Part 1 — Introduction</li>
+          <li><span class="n">1.</span><a href="#a1">Name and status</a></li>
+          <li><span class="n">2.</span><a href="#a2">Interpretation</a></li>
+          <li><span class="n">3.</span><a href="#a3">Objects</a></li>
+          <li><span class="n">4.</span><a href="#a4">Powers</a></li>
+          <li><span class="n">5.</span><a href="#a5">Use of money and property</a></li>
+          <li><span class="n">6.</span><a href="#a6">Payments to members and directors</a></li>
+          <li><span class="n">7.</span><a href="#a7">Members&#x27; liability</a></li>
+          <li><span class="n">8.</span><a href="#a8">Dissolution</a></li>
+          <li><span class="n">9.</span><a href="#a9">Changing this Constitution</a></li>
+          <li><span class="n">10.</span><a href="#a10">Headings, notes and languages</a></li>
+          <li class="parthead">Part 2 — Members</li>
+          <li><span class="n">11.</span><a href="#a11">Who may be a member</a></li>
+          <li><span class="n">12.</span><a href="#a12">Applying to join</a></li>
+          <li><span class="n">13.</span><a href="#a13">Rights of members</a></li>
+          <li><span class="n">14.</span><a href="#a14">Subscriptions</a></li>
+          <li><span class="n">15.</span><a href="#a15">When membership ends</a></li>
+          <li><span class="n">16.</span><a href="#a16">Suspension and removal of a member</a></li>
+          <li><span class="n">17.</span><a href="#a17">Register of members</a></li>
+          <li class="parthead">Part 3 — Members&#x27; meetings</li>
+          <li><span class="n">18.</span><a href="#a18">Annual general meeting</a></li>
+          <li><span class="n">19.</span><a href="#a19">Calling other general meetings</a></li>
+          <li><span class="n">20.</span><a href="#a20">Notice of general meetings</a></li>
+          <li><span class="n">21.</span><a href="#a21">Attending and speaking</a></li>
+          <li><span class="n">22.</span><a href="#a22">Quorum</a></li>
+          <li><span class="n">23.</span><a href="#a23">Chairing</a></li>
+          <li><span class="n">24.</span><a href="#a24">Adjournment</a></li>
+          <li><span class="n">25.</span><a href="#a25">Voting</a></li>
+          <li><span class="n">26.</span><a href="#a26">Proxies</a></li>
+          <li><span class="n">27.</span><a href="#a27">Amendments to proposed resolutions</a></li>
+          <li><span class="n">28.</span><a href="#a28">Written resolutions of members</a></li>
+          <li class="parthead">Part 4 — Directors</li>
+          <li><span class="n">29.</span><a href="#a29">The board, its size and terms</a></li>
+          <li><span class="n">30.</span><a href="#a30">What the directors may do</a></li>
+          <li><span class="n">31.</span><a href="#a31">Delegation and committees</a></li>
+          <li><span class="n">32.</span><a href="#a32">Directors&#x27; meetings</a></li>
+          <li><span class="n">33.</span><a href="#a33">Quorum and chairing</a></li>
+          <li><span class="n">34.</span><a href="#a34">How the directors make decisions</a></li>
+          <li><span class="n">35.</span><a href="#a35">Conflicts of interest</a></li>
+          <li><span class="n">36.</span><a href="#a36">Other roles and dealings with the User Group</a></li>
+          <li><span class="n">37.</span><a href="#a37">Ceasing to be a director</a></li>
+          <li><span class="n">38.</span><a href="#a38">Casual vacancies</a></li>
+          <li><span class="n">39.</span><a href="#a39">Records of decisions</a></li>
+          <li><span class="n">40.</span><a href="#a40">Validity of acts</a></li>
+          <li><span class="n">41.</span><a href="#a41">Further rules</a></li>
+          <li class="parthead">Part 5 — Elections</li>
+          <li><span class="n">42.</span><a href="#a42">When elections are held</a></li>
+          <li><span class="n">43.</span><a href="#a43">Election and Supervision Committee</a></li>
+          <li><span class="n">44.</span><a href="#a44">Who may vote and who may stand</a></li>
+          <li><span class="n">45.</span><a href="#a45">How the election is run</a></li>
+          <li><span class="n">46.</span><a href="#a46">If the election is not started on time</a></li>
+          <li><span class="n">47.</span><a href="#a47">Too few candidates, or none</a></li>
+          <li><span class="n">48.</span><a href="#a48">Caretaker directors</a></li>
+          <li class="parthead">Part 6 — Money, property and accounts</li>
+          <li><span class="n">49.</span><a href="#a49">No guaranteed income</a></li>
+          <li><span class="n">50.</span><a href="#a50">Financial year and records</a></li>
+          <li><span class="n">51.</span><a href="#a51">Where money is held</a></li>
+          <li><span class="n">52.</span><a href="#a52">Grants and restricted funds</a></li>
+          <li><span class="n">53.</span><a href="#a53">Authorising spending</a></li>
+          <li><span class="n">54.</span><a href="#a54">Annual account and examination</a></li>
+          <li><span class="n">55.</span><a href="#a55">Property, contracts and signing</a></li>
+          <li><span class="n">56.</span><a href="#a56">Dormancy</a></li>
+          <li><span class="n">57.</span><a href="#a57">Outgrowing this Constitution</a></li>
+          <li class="parthead">Part 7 — Other rules</li>
+          <li><span class="n">58.</span><a href="#a58">Secretary</a></li>
+          <li><span class="n">59.</span><a href="#a59">How notices are sent</a></li>
+          <li><span class="n">60.</span><a href="#a60">Information for members</a></li>
+          <li><span class="n">61.</span><a href="#a61">Protection for directors and volunteers</a></li>
+          <li><span class="n">62.</span><a href="#a62">Disputes</a></li>
+          <li class="parthead">Appendix A — Quick index</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第1部</span>導言</div>
+      <div class="en"><span class="kicker">Part 1</span>Introduction</div>
+    </div>
+    <div class="art" id="a1">
+      <div class="col zh">
+        <h3><span class="anum">1.</span>名稱及身分</h3>
+        <p class="p num"><span class="mk">1.1</span>本組織名稱為<strong>香港維基媒體用戶組</strong>（<strong>Wikimedia Community User
+            Group Hong Kong</strong>），在本《章程》中稱為「本用戶組」。</p>
+        <p class="p num"><span class="mk">1.2</span>本用戶組是非法團組織。本《章程》是其成員之間的協議。</p>
+        <p class="p num"><span
+            class="mk">1.3</span>本《章程》<strong>並非</strong>根據《公司條例》（第622章）訂立。本《章程》在有用之處參照該條例的做法，以便本用戶組日後可註冊成立法團而無須重寫規則；但該條例的任何條文，均不會自行適用於本用戶組。
+        </p>
+        <p class="p num"><span class="mk">1.4</span>本用戶組是維基媒體運動的聯屬組織，其行事須符合其與維基媒體基金會訂立的用戶組協議。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">1.</span>Name and status</h3>
+        <p class="p num"><span class="mk">1.1</span>The name of the organisation is the <strong>Wikimedia Community
+            User Group Hong Kong</strong> (<strong>香港維基媒體用戶組</strong>), called "the User Group" in this Constitution.
+        </p>
+        <p class="p num"><span class="mk">1.2</span>The User Group is an unincorporated association. This Constitution
+          is an agreement among its members.</p>
+        <p class="p num"><span class="mk">1.3</span>This Constitution is <strong>not</strong> made under the Companies
+          Ordinance (Cap. 622). It follows that Ordinance's approach where useful, so that the User Group can be
+          incorporated later without rewriting its rules, but no provision of that Ordinance applies to the User Group
+          of its own force.</p>
+        <p class="p num"><span class="mk">1.4</span>The User Group is a Wikimedia movement affiliate and acts
+          consistently with its user group agreement with the Wikimedia Foundation.</p>
+      </div>
+    </div>
+    <div class="art" id="a2">
+      <div class="col zh">
+        <h3><span class="anum">2.</span>釋義</h3>
+        <p class="p num"><span class="mk">2.1</span>在本《章程》中 ——</p>
+        <p class="p top">- <strong>經認證</strong> —— 親筆簽署、電子簽署，或由秘書紀錄顯示屬該人所有的電郵地址或維基媒體帳戶發出；</p>
+        <p class="p top">- <strong>理事會</strong> —— 共同行事的理事；</p>
+        <p class="p top">- <strong>行為準則</strong> —— 第11.3條所載的責任，連同《通用行為準則》及本用戶組採納的任何友善空間或活動政策；</p>
+        <p class="p top">- <strong>委員會</strong> —— 第43條所指的選舉及監察委員會；</p>
+        <p class="p top">- <strong>理事</strong> —— 根據第4部獲選出或增選以管治本用戶組的人；</p>
+        <p class="p top">- <strong>全域封禁</strong> —— 由維基媒體基金會施加、適用於所有維基媒體項目及活動的封禁；</p>
+        <p class="p top">- <strong>書面</strong> —— 包括電郵，以及在本用戶組用作發出正式通知的平台上發出的訊息；</p>
+        <p class="p top">- <strong>成員</strong> —— 根據第12條獲接納而成員身分尚未終止的人；</p>
+        <p class="p top">- <strong>普通決議</strong> —— 經超過半數所投票數通過的決議；</p>
+        <p class="p top">- <strong>指定用途款項</strong> —— 第52條所述、就指明用途給予的款項；</p>
+        <p class="p top">- <strong>特別決議</strong> —— 經最少四分之三所投票數通過的決議，而該決議的完整文本已於最少21日前隨通知發出；</p>
+        <p class="p top">- <strong>《通用行為準則》</strong> —— 維基媒體運動所採納並不時修訂的同名行為政策；</p>
+        <p class="p top">- <strong>維基媒體項目</strong> —— 由維基媒體基金會營運的項目及其繼承項目。</p>
+        <p class="p num"><span class="mk">2.2</span>凡提述條文編號，即指本《章程》的條文。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">2.</span>Interpretation</h3>
+        <p class="p num"><span class="mk">2.1</span>In this Constitution—</p>
+        <p class="p top">- <strong>authenticated</strong> — signed by hand, signed electronically, or sent from an
+          email address or Wikimedia account that the secretary's records show belongs to that person;</p>
+        <p class="p top">- <strong>the board</strong> — the directors acting together;</p>
+        <p class="p top">- <strong>Code of Conduct (行為準則)</strong> — the obligations in article 11.3, together with
+          the Universal Code of Conduct and any friendly space or event policy the User Group adopts;</p>
+        <p class="p top">- <strong>the Committee</strong> — the Election and Supervision Committee under article 43;
+        </p>
+        <p class="p top">- <strong>director (理事)</strong> — a person elected, or co-opted, to govern the User Group
+          under Part 4;</p>
+        <p class="p top">- <strong>global ban (全域封禁)</strong> — a ban imposed by the Wikimedia Foundation that applies
+          across all Wikimedia projects and activities;</p>
+        <p class="p top">- <strong>in writing</strong> — including by email and by a message on a platform the User
+          Group uses for official notices;</p>
+        <p class="p top">- <strong>member (成員)</strong> — a person admitted under article 12 whose membership has not
+          ended;</p>
+        <p class="p top">- <strong>ordinary resolution (普通決議)</strong> — a resolution passed by more than half of the
+          votes cast;</p>
+        <p class="p top">- <strong>restricted fund (指定用途款項)</strong> — money given for a stated purpose, as described
+          in article 52;</p>
+        <p class="p top">- <strong>special resolution (特別決議)</strong> — a resolution passed by at least three-quarters
+          of the votes cast, where notice of at least 21 days set out the proposed resolution in full;</p>
+        <p class="p top">- <strong>Universal Code of Conduct (《通用行為準則》)</strong> — the conduct policy of that name
+          adopted for the Wikimedia movement, as amended from time to time;</p>
+        <p class="p top">- <strong>the Wikimedia projects</strong> — the projects operated by the Wikimedia
+          Foundation, and their successors.</p>
+        <p class="p num"><span class="mk">2.2</span>A reference to an article is a reference to an article of this
+          Constitution.</p>
+      </div>
+    </div>
+    <div class="art" id="a3">
+      <div class="col zh">
+        <h3><span class="anum">3.</span>宗旨</h3>
+        <p class="p num"><span class="mk">3.1</span>本用戶組的宗旨，是為公眾利益推廣教育，尤其透過以下方式 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>支持自由知識的創作、收集、發展及分享，特別是透過維基媒體項目；</p>
+        <p class="p sub1"><span class="mk">(b)</span>鼓勵香港市民和（如可行）澳門市民，參與維基媒體項目及其他自由知識項目，並提供相關培訓；</p>
+        <p class="p sub1"><span class="mk">(c)</span>推廣在教育及文化材料上使用自由及開放的授權條款；</p>
+        <p class="p sub1"><span class="mk">(d)</span>記錄及保存有關香港文化、歷史及語言的材料，和（如可行）有關澳門文化、歷史及語言的材料，並使公眾可自由取用；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>任何其他有助實現上述宗旨的活動。</p>
+        <p class="p num"><span class="mk">3.2</span>本用戶組只可將其款項及財產用於實現上述宗旨。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">3.</span>Objects</h3>
+        <p class="p num"><span class="mk">3.1</span>The objects of the User Group are to advance education for the
+          public benefit, in particular by—</p>
+        <p class="p sub1"><span class="mk">(a)</span>supporting the free creation, collection, development and sharing
+          of knowledge, especially through the Wikimedia projects;</p>
+        <p class="p sub1"><span class="mk">(b)</span>encouraging people in Hong Kong and, where feasible, Macau to take
+          part in the Wikimedia
+          projects and other free knowledge projects, and training them to do so;</p>
+        <p class="p sub1"><span class="mk">(c)</span>promoting the use of free and open licences for educational and
+          cultural material; </p>
+        <p class="p sub1"><span class="mk">(d)</span>recording, preserving and making freely available material about
+          the culture, history and languages of Hong Kong and, where feasible, of Macau; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>any other activities that help achieve the above objects.</p>
+        <p class="p num"><span class="mk">3.2</span>The User Group must use its money and property only to pursue
+          these objects.</p>
+      </div>
+    </div>
+    <div class="art" id="a4">
+      <div class="col zh">
+        <h3><span class="anum">4.</span>權力</h3>
+        <p class="p num"><span
+            class="mk">4.1</span>本用戶組可作出任何有助實現其宗旨的合法行為，包括籌募款項；接受捐款、資助及贊助；持有及使用財產；聘任承辦商及顧問；訂立合約及開立帳戶；購買保險；舉辦活動及出版材料；以及與維基媒體基金會、其他維基媒體聯屬組織及其他機構合作。
+        </p>
+        <p class="p num"><span class="mk">4.2</span>本用戶組不得以與第3、5或6條抵觸的方式行使上述權力。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">4.</span>Powers</h3>
+        <p class="p num"><span class="mk">4.1</span>The User Group may do anything lawful that helps it achieve its
+          objects, including raising funds; accepting donations, grants and sponsorships; holding and using property;
+          engaging contractors and advisers; entering into contracts and opening accounts; taking out insurance;
+          running events and publishing material; and working with the Wikimedia Foundation, other Wikimedia
+          affiliates and other organisations.</p>
+        <p class="p num"><span class="mk">4.2</span>The User Group must not use these powers in a way that conflicts
+          with article 3, 5 or 6.</p>
+      </div>
+    </div>
+    <div class="art" id="a5">
+      <div class="col zh">
+        <h3><span class="anum">5.</span>款項及財產的用途</h3>
+        <p class="p num"><span class="mk">5.1</span>本用戶組的所有收入及財產，只可用於推展其宗旨。</p>
+        <p class="p num"><span class="mk">5.2</span>本用戶組不得將其任何收入或財產，以股息、花紅或任何其他使成員分享其利潤的方式，支付或轉讓予成員。</p>
+        <p class="p num"><span class="mk">5.3</span>第5.2條不阻止第6條所允許的付款。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">5.</span>Use of money and property</h3>
+        <p class="p num"><span class="mk">5.1</span>All of the User Group's income and property must be used only to
+          promote its objects.</p>
+        <p class="p num"><span class="mk">5.2</span>The User Group must not pay or transfer any of its income or
+          property to a member — whether as a dividend, a bonus, or in any other way that gives a member a share of
+          its profits.</p>
+        <p class="p num"><span class="mk">5.3</span>Article 5.2 does not prevent the payments allowed by article 6.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a6">
+      <div class="col zh">
+        <h3><span class="anum">6.</span>向成員及理事作出的付款</h3>
+        <p class="p num"><span class="mk">6.1</span>本用戶組可真誠地作出以下付款 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>就實際完成的工作，向身為成員但<strong>並非</strong>理事的僱員或服務提供者支付合理報酬；</p>
+        <p class="p sub1"><span class="mk">(b)</span>付還成員或理事為本用戶組恰當地招致的開支；</p>
+        <p class="p sub1"><span class="mk">(c)</span>就成員或理事貸予本用戶組的款項，按合理商業利率支付利息；</p>
+        <p class="p sub1"><span class="mk">(d)</span>就成員或理事租予本用戶組的物業，支付合理租金；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>支付第61條所允許的保險費。</p>
+        <p class="p num"><span class="mk">6.2</span>理事不得因擔任理事而收取任何報酬。</p>
+        <p class="p num"><span class="mk">6.3</span>本用戶組在根據第6.1條向理事，或向與理事有密切關連的人或團體作出付款前 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>該理事須根據第35條申報其利害關係；</p>
+        <p class="p sub1"><span class="mk">(b)</span>該理事不得就該事項表決，亦不計入該事項的法定人數；及</p>
+        <p class="p sub1"><span class="mk">(c)</span>其他理事須信納該項付款屬合理，並符合本用戶組的最佳利益。</p>
+        <p class="p num"><span class="mk">6.4</span>本用戶組須就根據第6.1(a)、(c)或(d)條作出的每項付款備存書面紀錄，並須在每次周年成員大會上向成員報告該等付款的總額。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">6.</span>Payments to members and directors</h3>
+        <p class="p num"><span class="mk">6.1</span>The User Group may, acting in good faith, make the following
+          payments—</p>
+        <p class="p sub1"><span class="mk">(a)</span>reasonable pay to an employee or service provider who is a member
+          but <strong>not</strong> a director, for work actually done;</p>
+        <p class="p sub1"><span class="mk">(b)</span>repayment of expenses properly incurred for the User Group by a
+          member or a director;</p>
+        <p class="p sub1"><span class="mk">(c)</span>interest at a reasonable commercial rate on money lent to the
+          User Group by a member or a director;</p>
+        <p class="p sub1"><span class="mk">(d)</span>reasonable rent for property let to the User Group by a member or
+          a director; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>premiums for insurance allowed by article 61.</p>
+        <p class="p num"><span class="mk">6.2</span>A director must not be paid anything for acting as a director.</p>
+        <p class="p num"><span class="mk">6.3</span>Before the User Group makes a payment under article 6.1 to a
+          director, or to a person or body closely connected with a director—</p>
+        <p class="p sub1"><span class="mk">(a)</span>the director must declare the interest under article 35;</p>
+        <p class="p sub1"><span class="mk">(b)</span>the director must not vote on it and is not counted towards the
+          quorum for it; and</p>
+        <p class="p sub1"><span class="mk">(c)</span>the other directors must be satisfied that the payment is
+          reasonable and in the User Group's best interests.</p>
+        <p class="p num"><span class="mk">6.4</span>The User Group must keep a written record of every payment made
+          under article 6.1(a), (c) or (d), and must report the total of those payments to the members at each annual
+          general meeting.</p>
+      </div>
+    </div>
+    <div class="art" id="a7">
+      <div class="col zh">
+        <h3><span class="anum">7.</span>成員的法律責任</h3>
+        <p class="p num"><span class="mk">7.1</span>除成員已同意繳付的會費外，成員無須向本用戶組的資金作出任何分擔。</p>
+        <p class="p num"><span
+            class="mk">7.2</span>第7.1條規管<strong>成員與本用戶組之間</strong>的關係，並不能限制成員或幹事根據一般法律可能須對第三方承擔的任何法律責任。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">7.</span>Members&#x27; liability</h3>
+        <p class="p num"><span class="mk">7.1</span>A member is not liable to contribute to the User Group's funds
+          beyond any subscription they have agreed to pay.</p>
+        <p class="p num"><span class="mk">7.2</span>Article 7.1 governs the position <strong>between the members and
+            the User Group</strong>. It cannot limit any liability a member or officer may have to a third party under
+          the general law.</p>
+      </div>
+    </div>
+    <div class="art" id="a8">
+      <div class="col zh">
+        <h3><span class="anum">8.</span>解散</h3>
+        <p class="p num"><span class="mk">8.1</span>本用戶組可經特別決議解散，或根據第56.4條解散。</p>
+        <p class="p num"><span class="mk">8.2</span>理事須先按第52.6條處理指定用途款項，然後清償或預留款項清償本用戶組的所有債項及法律責任。</p>
+        <p class="p num"><span class="mk">8.3</span>剩餘的一切<strong>不得</strong>在成員之間分配，而須給予一個或多於一個符合以下說明的慈善機構 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>其宗旨與本用戶組的宗旨相近；及</p>
+        <p class="p sub1"><span class="mk">(b)</span>其限制向自身成員作出分配的嚴格程度，不低於第5及6條所施加者。</p>
+        <p class="p num"><span class="mk">8.4</span>成員須在解散決議中選定該等機構。如成員沒有作出選定，剩餘財產須用於原訟法庭批准的其他慈善用途。</p>
+        <p class="p num"><span class="mk">8.5</span>理事須將本用戶組已解散一事，通知維基媒體基金會，以及（如適用）社團事務主任及稅務局。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">8.</span>Dissolution</h3>
+        <p class="p num"><span class="mk">8.1</span>The User Group may be dissolved by special resolution, or under
+          article 56.4.</p>
+        <p class="p num"><span class="mk">8.2</span>The directors must first deal with restricted funds under article
+          52.6, and then pay or provide for all the User Group's debts and liabilities.</p>
+        <p class="p num"><span class="mk">8.3</span>Anything left must <strong>not</strong> be distributed among the
+          members. It must be given to one or more charitable institutions that—</p>
+        <p class="p sub1"><span class="mk">(a)</span>have objects similar to the objects of the User Group; and</p>
+        <p class="p sub1"><span class="mk">(b)</span>restrict distribution to their own members at least as strictly
+          as articles 5 and 6 do.</p>
+        <p class="p num"><span class="mk">8.4</span>The members choose those institutions in the resolution to
+          dissolve. If they do not, the remaining property must be applied to some other charitable purpose approved
+          by the Court.</p>
+        <p class="p num"><span class="mk">8.5</span>The directors must tell the Wikimedia Foundation, and (if
+          applicable) the Societies Officer and the Inland Revenue Department, that the User Group has been dissolved.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a9">
+      <div class="col zh">
+        <h3><span class="anum">9.</span>修改本《章程》</h3>
+        <p class="p num"><span class="mk">9.1</span>本《章程》只可經特別決議修改。</p>
+        <p class="p num"><span class="mk">9.2</span>在本用戶組根據《稅務條例》（第112章）第88條獲豁免繳稅期間，不得在未事先通知稅務局的情況下修改第3、5、6、8條或本條。</p>
+        <p class="p num"><span class="mk">9.3</span>修改後，理事須於14日內向全體成員公布新文本，並須通知維基媒體基金會及（如適用）社團事務主任。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">9.</span>Changing this Constitution</h3>
+        <p class="p num"><span class="mk">9.1</span>This Constitution may be changed only by special resolution.</p>
+        <p class="p num"><span class="mk">9.2</span>For so long as the User Group is exempt from tax under section 88
+          of the Inland Revenue Ordinance (Cap. 112), it must not change article 3, 5, 6, 8 or this article without
+          first notifying the Inland Revenue Department.</p>
+        <p class="p num"><span class="mk">9.3</span>After a change, the directors must publish the new text to all
+          members within 14 days, and must notify the Wikimedia Foundation and (if applicable) the Societies Officer.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a10">
+      <div class="col zh">
+        <h3><span class="anum">10.</span>標題、註釋及語文</h3>
+        <p class="p num"><span class="mk">10.1</span>本文件的標題及指引註釋，旨在方便讀者理解。它們並非本《章程》的一部分，亦不影響其涵義。</p>
+        <p class="p num"><span class="mk">10.2</span>本《章程》以英文及中文訂立，兩個版本具同等效力。如兩個版本看似有差異，須參照第3條的宗旨，採用最能調和兩者的涵義。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">10.</span>Headings, notes and languages</h3>
+        <p class="p num"><span class="mk">10.1</span>The headings and the guidance notes in this document help
+          readers. They are not part of this Constitution and do not affect its meaning.</p>
+        <p class="p num"><span class="mk">10.2</span>This Constitution is made in English and Chinese, and both
+          versions are equally authentic. If the two versions appear to differ, the meaning that best reconciles them,
+          having regard to the objects in article 3, is to be adopted.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第2部</span>成員</div>
+      <div class="en"><span class="kicker">Part 2</span>Members</div>
+    </div>
+    <div class="art" id="a11">
+      <div class="col zh">
+        <h3><span class="anum">11.</span>誰可成為成員</h3>
+        <p class="p num"><span class="mk">11.1</span>符合以下條件的人可成為成員 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>為年滿18歲的個人；</p>
+        <p class="p sub1"><span class="mk">(b)</span>支持第3條所載的宗旨；及</p>
+        <p class="p sub1"><span class="mk">(c)</span>同意受本《章程》、規則及行為準則約束。</p>
+        <p class="p num"><span class="mk">11.2</span>在下列任何情況適用期間，有關的人<strong>沒有</strong>資格成為或繼續作為成員 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>該人受全域封禁，或受維基媒體基金會施加而使其不能參與維基媒體活動的封禁或限制所規限；</p>
+        <p class="p sub1"><span class="mk">(b)</span>該人受《通用行為準則》協調委員會或同等的運動機構所施加、使其不能參與聯屬組織的制裁所規限；</p>
+        <p class="p sub1"><span class="mk">(c)</span>該人因騷擾、辱罵、威脅或類似行為，在維基媒體項目上被封鎖或封禁，或被禁止參與維基媒體活動；</p>
+        <p class="p sub1"><span class="mk">(d)</span>該人於少於2年前根據第16條被除名，但成員大會另以普通決議決定者除外；或</p>
+        <p class="p sub1"><span
+            class="mk">(e)</span>該人曾因涉及不誠實、暴力或性罪行的罪行被定罪，但該項定罪已根據《罪犯自新條例》（第297章）屬已失時效者，或理事在記錄理由後認為該項定罪不影響該人的適合性者除外。</p>
+        <p class="p num"><span class="mk">11.3</span>每名成員均須 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>就本用戶組的宗旨真誠行事；</p>
+        <p class="p sub1"><span class="mk">(b)</span>遵守《通用行為準則》，以及本用戶組採納的任何友善空間或活動政策；</p>
+        <p class="p sub1"><span class="mk">(c)</span>尊重其他成員、義工、參加者及合作夥伴，不得騷擾、欺凌、恐嚇、威脅或歧視任何人；</p>
+        <p class="p sub1"><span class="mk">(d)</span>不得不當使用本用戶組的款項、財產、資料或帳戶；</p>
+        <p class="p sub1"><span class="mk">(e)</span>不得未經授權而使用本用戶組、維基媒體基金會或維基媒體項目的名稱、標誌或聲譽；</p>
+        <p class="p sub1"><span class="mk">(f)</span>申報任何利益衝突，包括與維基媒體運動有關的有償編輯或受薪工作；及</p>
+        <p class="p sub1"><span class="mk">(g)</span>對本用戶組以保密方式持有的一切事項保密，尤其是成員及參加者的個人資料。</p>
+        <p class="p num"><span class="mk">11.4</span>成員身分屬個人身分，不得轉讓。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">11.</span>Who may be a member</h3>
+        <p class="p num"><span class="mk">11.1</span>A person may be a member if they—</p>
+        <p class="p sub1"><span class="mk">(a)</span>are an individual aged 18 or over;</p>
+        <p class="p sub1"><span class="mk">(b)</span>support the objects in article 3; and</p>
+        <p class="p sub1"><span class="mk">(c)</span>agree to be bound by this Constitution, the Rules, and the Code
+          of Conduct.</p>
+        <p class="p num"><span class="mk">11.2</span>A person is <strong>not</strong> eligible to be or to remain a
+          member while any of the following applies—</p>
+        <p class="p sub1"><span class="mk">(a)</span>they are subject to a global ban, or to a ban or restriction
+          imposed by the Wikimedia Foundation, that prevents them from taking part in Wikimedia activities;</p>
+        <p class="p sub1"><span class="mk">(b)</span>they are subject to a sanction of the Universal Code of Conduct
+          Coordinating Committee, or of a comparable movement body, that prevents them from taking part in an
+          affiliate;</p>
+        <p class="p sub1"><span class="mk">(c)</span>they are blocked or banned on a Wikimedia project, or excluded
+          from Wikimedia events, for harassment, abuse, threats or similar conduct;</p>
+        <p class="p sub1"><span class="mk">(d)</span>they were removed from membership under article 16 less than 2
+          years ago, unless a general meeting decides otherwise by ordinary resolution; or</p>
+        <p class="p sub1"><span class="mk">(e)</span>they have been convicted of an offence involving dishonesty,
+          violence or a sexual offence, unless the conviction is spent under the Rehabilitation of Offenders Ordinance
+          (Cap. 297), or the directors decide with reasons recorded that it does not affect the person's suitability.
+        </p>
+        <p class="p num"><span class="mk">11.3</span>Every member must—</p>
+        <p class="p sub1"><span class="mk">(a)</span>act in good faith towards the objects of the User Group;</p>
+        <p class="p sub1"><span class="mk">(b)</span>follow the Universal Code of Conduct, and any friendly space or
+          event policy the User Group adopts;</p>
+        <p class="p sub1"><span class="mk">(c)</span>treat other members, volunteers, participants and partners with
+          respect, and not harass, bully, intimidate, threaten or discriminate against anyone;</p>
+        <p class="p sub1"><span class="mk">(d)</span>not misuse the User Group's money, property, data or accounts;
+        </p>
+        <p class="p sub1"><span class="mk">(e)</span>not use the name, logo or reputation of the User Group, the
+          Wikimedia Foundation or the Wikimedia projects without authority;</p>
+        <p class="p sub1"><span class="mk">(f)</span>disclose any conflict of interest, including paid editing or paid
+          work connected with the Wikimedia movement; and</p>
+        <p class="p sub1"><span class="mk">(g)</span>keep confidential anything the User Group holds in confidence,
+          particularly personal data of members and participants.</p>
+        <p class="p num"><span class="mk">11.4</span>Membership is personal and cannot be transferred.</p>
+      </div>
+    </div>
+    <div class="art" id="a12">
+      <div class="col zh">
+        <h3><span class="anum">12.</span>申請加入</h3>
+        <p class="p num"><span class="mk">12.1</span>申請須按理事批准的格式提出，並須包括 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>聲明申請人符合第11.1條，且不受第11.2條所規限；</p>
+        <p class="p sub1"><span class="mk">(b)</span>申請人接受第11.3條；及</p>
+        <p class="p sub1"><span class="mk">(c)</span>申報其過去5年內在維基媒體運動任何範圍內被施加的制裁、封鎖、封禁或活動禁令，以及任何利益衝突。</p>
+        <p class="p num"><span class="mk">12.2</span>理事須於接獲完整申請後30日內作出決定。如理事向申請人索取進一步資料，上述期間由接獲該等資料當日重新起計。</p>
+        <p class="p num"><span class="mk">12.3</span>理事在以下情況下可拒絕申請 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>申請人不符合第11.1條，或第11.2條適用於該申請人；</p>
+        <p class="p sub1"><span class="mk">(b)</span>上述聲明或申報不真確或不完整；或</p>
+        <p class="p sub1"><span class="mk">(c)</span>理事有合理理由認為，接納該申請人會損害本用戶組的宗旨、成員或參加者的安全或福祉，或本用戶組在維基媒體運動中的地位。</p>
+        <p class="p num"><span class="mk">12.4</span>理事須就拒絕申請向申請人提供書面理由。在為保護他人的私隱或安全所必需的範圍內，理事可只提供理由摘要。</p>
+        <p class="p num"><span
+            class="mk">12.5</span>申請人可要求下次成員大會覆核該項拒絕，該大會可以普通決議接納該申請人。如拒絕理由涉及安全，理事可於閉門會議中向該大會陳述個案，該大會可在不披露識別身分的細節下作出決定。
+        </p>
+        <p class="p num"><span
+            class="mk">12.6</span>新成員於首6個月的成員身分屬試用性質。在該期間內，理事可藉記錄在案的決定終止其成員身分，並須向該成員提供書面理由；第16條不適用。該成員可要求下次成員大會覆核該決定。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">12.</span>Applying to join</h3>
+        <p class="p num"><span class="mk">12.1</span>An application must be made in the form the directors approve,
+          and must include—</p>
+        <p class="p sub1"><span class="mk">(a)</span>a declaration that the applicant meets article 11.1 and is not
+          caught by article 11.2;</p>
+        <p class="p sub1"><span class="mk">(b)</span>their acceptance of article 11.3; and</p>
+        <p class="p sub1"><span class="mk">(c)</span>disclosure of any sanction, block, ban or event exclusion imposed
+          on them anywhere in the Wikimedia movement in the past 5 years, and of any conflict of interest.</p>
+        <p class="p num"><span class="mk">12.2</span>The directors must decide within 30 days of receiving a complete
+          application. If they ask the applicant for further information, that period runs again from the day the
+          information is received.</p>
+        <p class="p num"><span class="mk">12.3</span>The directors may refuse an application if—</p>
+        <p class="p sub1"><span class="mk">(a)</span>the applicant does not meet article 11.1, or article 11.2 applies
+          to them;</p>
+        <p class="p sub1"><span class="mk">(b)</span>the declaration or the disclosure is untrue or incomplete; or</p>
+        <p class="p sub1"><span class="mk">(c)</span>the directors have reasonable grounds to consider that admitting
+          the applicant would harm the objects, the safety or wellbeing of members or participants, or the standing of
+          the User Group in the Wikimedia movement.</p>
+        <p class="p num"><span class="mk">12.4</span>The directors must give the applicant written reasons for a
+          refusal. They may summarise the reasons so far as necessary to protect the privacy or safety of another
+          person.</p>
+        <p class="p num"><span class="mk">12.5</span>The applicant may ask the next general meeting to review the
+          refusal, and the meeting may admit them by ordinary resolution. Where the refusal was on safety grounds, the
+          directors may put the case to the meeting in closed session, and the meeting may decide without identifying
+          details being disclosed.</p>
+        <p class="p num"><span class="mk">12.6</span>A new member's membership is provisional for the first 6 months.
+          During that period the directors may end it by a decision recorded with written reasons given to the member,
+          and article 16 does not apply. The member may ask the next general meeting to review that decision.</p>
+      </div>
+    </div>
+    <div class="art" id="a13">
+      <div class="col zh">
+        <h3><span class="anum">13.</span>成員的權利</h3>
+        <p class="p num"><span class="mk">13.1</span>每名成員均可出席成員大會、在會上發言及表決、參選、根據第19條要求召開成員大會，以及查閱第60條所列的資料。</p>
+        <p class="p num"><span class="mk">13.2</span>成員在成員身分被暫停期間，行使上述權利須受第16.5條規限。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">13.</span>Rights of members</h3>
+        <p class="p num"><span class="mk">13.1</span>Every member may attend, speak and vote at general meetings,
+          stand for election, ask for a general meeting under article 19, and see the information listed in article
+          60.</p>
+        <p class="p num"><span class="mk">13.2</span>A member exercises these rights subject to article 16.5 while
+          suspended.</p>
+      </div>
+    </div>
+    <div class="art" id="a14">
+      <div class="col zh">
+        <h3><span class="anum">14.</span>會費</h3>
+        <p class="p num"><span class="mk">14.1</span>除非成員以普通決議訂定會費（並述明款額、繳付時間及未有繳付的後果），否則不設會費。</p>
+        <p class="p num"><span class="mk">14.2</span>如成員提出要求並表示繳付會費有困難，理事須豁免或減收其會費。獲豁免不影響該成員的投票權及參選權。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">14.</span>Subscriptions</h3>
+        <p class="p num"><span class="mk">14.1</span>There is no subscription unless the members set one by ordinary
+          resolution, stating the amount, when it is payable, and what happens if it is not paid.</p>
+        <p class="p num"><span class="mk">14.2</span>The directors must waive or reduce a subscription for any member
+          who asks and says it would be a hardship. A waiver does not affect that member's right to vote or to stand.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a15">
+      <div class="col zh">
+        <h3><span class="anum">15.</span>成員身分的終止</h3>
+        <p class="p num"><span class="mk">15.1</span>成員身分於成員 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>發出7日書面通知；</p>
+        <p class="p sub1"><span class="mk">(b)</span>去世；</p>
+        <p class="p sub1"><span class="mk">(c)</span>根據第16條被除名；或</p>
+        <p class="p sub1"><span class="mk">(d)</span>受第11.2條所規限（在此情況下，成員身分於該情況發生當日自動終止），</p>
+        <p class="p top">時終止。</p>
+        <p class="p num"><span
+            class="mk">15.2</span>凡成員身分根據第15.1(d)條終止，理事須記錄該事項、以書面通知該人，並在登記冊內註明。如有關情況其後不再適用，該人可根據第12條再次申請。</p>
+        <p class="p num"><span
+            class="mk">15.3</span>秘書須每年一次要求每名成員確認其有意繼續作為成員，且第11.2條不適用於該成員。如成員在第二次提醒後60日內未有回覆，其成員身分即告失效。</p>
+        <p class="p num"><span class="mk">15.4</span>成員身分根據第15.3條失效的人，如於12個月內提出要求，理事可無須新申請而恢復其成員身分。</p>
+        <p class="p num"><span class="mk">15.5</span>如已根據第14條訂定會費，成員身分亦按該決議的規定終止。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">15.</span>When membership ends</h3>
+        <p class="p num"><span class="mk">15.1</span>Membership ends when a member—</p>
+        <p class="p sub1"><span class="mk">(a)</span>gives 7 days' notice in writing;</p>
+        <p class="p sub1"><span class="mk">(b)</span>dies;</p>
+        <p class="p sub1"><span class="mk">(c)</span>is removed under article 16; or</p>
+        <p class="p sub1"><span class="mk">(d)</span>becomes caught by article 11.2, in which case membership ends
+          automatically on the day that happens.</p>
+        <p class="p num"><span class="mk">15.2</span>Where membership ends under 15.1(d), the directors must record
+          it, tell the person in writing, and note it in the register. If the ground later stops applying, the person
+          may apply again under article 12.</p>
+        <p class="p num"><span class="mk">15.3</span>Once a year the secretary must ask each member to confirm that
+          they wish to remain a member and that article 11.2 does not apply to them. If a member does not reply within
+          60 days of a second reminder, their membership lapses.</p>
+        <p class="p num"><span class="mk">15.4</span>A person whose membership lapsed under 15.3 may be reinstated by
+          the directors, without a new application, if they ask within 12 months.</p>
+        <p class="p num"><span class="mk">15.5</span>If a subscription has been set under article 14, membership also
+          ends as that resolution provides.</p>
+      </div>
+      <div class="note">15.3 keeps the roll accurate. Quorum under article 22 and the requisition threshold under
+        article 19.2 are fractions of the membership, so a roll padded with people who left the movement years ago can
+        make a general meeting impossible to hold.</div>
+    </div>
+    <div class="art" id="a16">
+      <div class="col zh">
+        <h3><span class="anum">16.</span>暫停及除去成員身分</h3>
+        <h4 class="sh">理由</h4>
+        <p class="p num"><span class="mk">16.1</span>如成員 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>嚴重或一再違反本《章程》、規則或第11.3條；</p>
+        <p class="p sub1"><span class="mk">(b)</span>在本用戶組的活動中、與本用戶組有關連的情況下，或在維基媒體運動中，騷擾、欺凌、恐嚇、威脅或歧視任何人；</p>
+        <p class="p sub1"><span class="mk">(c)</span>其行為嚴重損害或相當可能嚴重損害本用戶組、其宗旨、其經費，或其在維基媒體運動中的地位；</p>
+        <p class="p sub1"><span class="mk">(d)</span>不當使用本用戶組的款項、財產、資料或帳戶，或未有就其為本用戶組持有的款項或財產作出交代；</p>
+        <p class="p sub1"><span class="mk">(e)</span>未經授權而自稱代表本用戶組，或不當使用其名稱或標誌；</p>
+        <p class="p sub1"><span class="mk">(f)</span>未有申報利益衝突，或隱瞞與維基媒體運動有關的受薪工作；</p>
+        <p class="p sub1"><span class="mk">(g)</span>在第12.1條所指的申請中提供虛假或不完整的資料；</p>
+        <p class="p sub1"><span class="mk">(h)</span>持續擾亂會議或活動，或持續作出無理取鬧或惡意的指稱或投訴；</p>
+        <p class="p sub1"><span class="mk">(i)</span>在維基媒體運動的其他範圍內，因會違反第11.3條的行為而受制裁，而該情況並不屬第11.2條所涵蓋者；或</p>
+        <p class="p sub1"><span class="mk">(j)</span>因第11.2(e)條所述類別的罪行被定罪，</p>
+        <p class="p top">理事可暫停其成員身分或將其除名。</p>
+        <p class="p num"><span class="mk">16.2</span>受第11.2條所規限的成員，其成員身分根據第15.1(d)條自動終止，無須經本條的程序。</p>
+        <h4 class="sh">即時暫停</h4>
+        <p class="p num"><span class="mk">16.3</span>如理事合理地認為，為保障以下事項而有必要，可在作出其他決定前即時暫停某成員的成員身分 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>任何人的安全或福祉；</p>
+        <p class="p sub1"><span class="mk">(b)</span>本用戶組的款項、財產或資料；或</p>
+        <p class="p sub1"><span class="mk">(c)</span>調查的完整性。</p>
+        <p class="p num"><span class="mk">16.4</span>即時暫停期最長為60日，理事須最少每30日檢視一次。如第16.6條的程序尚未完成，可延長一次，延長期不超過60日。</p>
+        <p class="p num"><span class="mk">16.5</span>成員身分被暫停期間，該成員不得表決、參選、擔任職務、參與活動或使用本用戶組的系統，亦不計入第19.2條或第22.1條所指的成員人數內。
+        </p>
+        <h4 class="sh">程序</h4>
+        <p class="p num"><span class="mk">16.6</span>理事在暫停某成員的成員身分超過60日或將其除名前，須 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>向該成員提供書面陳述，說明指稱內容及所依據的第16.1條的理由；</p>
+        <p class="p sub1"><span class="mk">(b)</span>給予該成員最少14日作出書面答覆；</p>
+        <p class="p sub1"><span class="mk">(c)</span>給予該成員申辯機會，形式由該成員選擇（親身、網上或書面）；及</p>
+        <p class="p sub1"><span class="mk">(d)</span>在作出決定前考慮該答覆。</p>
+        <p class="p num"><span class="mk">16.7</span>如指稱涉及騷擾或他人安全，理事可不披露會識別投訴人身分的細節，並可以閉門方式處理該事宜；但仍須向該成員提供足以答辯的資料。</p>
+        <p class="p num"><span class="mk">16.8</span>涉及該事宜或提出投訴的理事，不得參與決定，亦不計入法定人數。除名決定須獲有權參與的理事最少三分之二同意。</p>
+        <p class="p num"><span class="mk">16.9</span>不得因以下事由而暫停成員的成員身分或將其除名 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>真誠地批評理事或本用戶組；</p>
+        <p class="p sub1"><span class="mk">(b)</span>真誠地就本用戶組的款項、管治或行為提出關注（不論是向內部、資助方或維基媒體基金會提出）；或</p>
+        <p class="p sub1"><span class="mk">(c)</span>行使本《章程》所賦予的任何權利，包括要求召開會議或參選。</p>
+        <h4 class="sh">結果及上訴</h4>
+        <p class="p num"><span
+            class="mk">16.10</span>理事在考慮該事宜後，可不採取行動、發出書面警告、施加條件、暫停該成員的成員身分最長12個月，或將其除名。決定須以書面連同理由作出，並於14日內交予該成員。</p>
+        <p class="p num"><span
+            class="mk">16.11</span>該成員可於28日內以書面通知向下次成員大會提出上訴。該大會可以普通決議維持、更改或撤銷該決定。在上訴獲裁定前，暫停繼續有效，該成員可在會上陳詞。</p>
+        <p class="p num"><span
+            class="mk">16.12</span>理事須就本條下的每項決定備存紀錄最少7年，並須將有關文件視為機密。理事須向每次周年成員大會報告該年度暫停及除名的宗數，但不得指名道姓。</p>
+        <p class="p num"><span class="mk">16.13</span>理事可將可能違反《通用行為準則》的行為，轉介維基媒體基金會或有關的運動機構，並須遵從該機構作出的任何決定。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">16.</span>Suspension and removal of a member</h3>
+        <h4 class="sh">Grounds</h4>
+        <p class="p num"><span class="mk">16.1</span>The directors may suspend or remove a member who—</p>
+        <p class="p sub1"><span class="mk">(a)</span>has seriously or repeatedly breached this Constitution, the
+          Rules, or article 11.3;</p>
+        <p class="p sub1"><span class="mk">(b)</span>has harassed, bullied, intimidated, threatened or discriminated
+          against any person at a User Group activity, in connection with the User Group, or in the Wikimedia
+          movement;</p>
+        <p class="p sub1"><span class="mk">(c)</span>has behaved in a way that seriously harms, or is likely to
+          seriously harm, the User Group, its objects, its funding, or its standing in the Wikimedia movement;</p>
+        <p class="p sub1"><span class="mk">(d)</span>has misused the User Group's money, property, data or accounts,
+          or has failed to account for money or property they hold for it;</p>
+        <p class="p sub1"><span class="mk">(e)</span>has held themselves out as representing the User Group without
+          authority, or has misused its name or logo;</p>
+        <p class="p sub1"><span class="mk">(f)</span>has failed to disclose a conflict of interest, or has concealed
+          paid work connected with the Wikimedia movement;</p>
+        <p class="p sub1"><span class="mk">(g)</span>gave false or incomplete information in their application under
+          article 12.1;</p>
+        <p class="p sub1"><span class="mk">(h)</span>has persistently disrupted meetings or activities, or has
+          persistently made claims or complaints that are vexatious or in bad faith;</p>
+        <p class="p sub1"><span class="mk">(i)</span>has been sanctioned elsewhere in the Wikimedia movement for
+          conduct that would breach article 11.3, in circumstances not already covered by article 11.2; or</p>
+        <p class="p sub1"><span class="mk">(j)</span>has been convicted of an offence of the kind described in article
+          11.2(e).</p>
+        <p class="p num"><span class="mk">16.2</span>A member caught by article 11.2 ceases to be a member
+          automatically under article 15.1(d); no process under this article is needed.</p>
+        <h4 class="sh">Immediate suspension</h4>
+        <p class="p num"><span class="mk">16.3</span>The directors may suspend a member immediately, before deciding
+          anything else, if they reasonably consider it necessary to protect—</p>
+        <p class="p sub1"><span class="mk">(a)</span>the safety or wellbeing of any person;</p>
+        <p class="p sub1"><span class="mk">(b)</span>the User Group's money, property or data; or</p>
+        <p class="p sub1"><span class="mk">(c)</span>the integrity of an investigation.</p>
+        <p class="p num"><span class="mk">16.4</span>An immediate suspension lasts no more than 60 days, and the
+          directors must review it at least every 30 days. It may be extended once, by up to 60 days, if the process
+          under 16.6 is not yet complete.</p>
+        <p class="p num"><span class="mk">16.5</span>While suspended, a member may not vote, stand for election, hold
+          office, take part in activities, or access the User Group's systems. They are not counted in the number of
+          members for the purposes of article 19.2 or article 22.1.</p>
+        <h4 class="sh">Process</h4>
+        <p class="p num"><span class="mk">16.6</span>Before suspending a member for more than 60 days or removing
+          them, the directors must—</p>
+        <p class="p sub1"><span class="mk">(a)</span>give the member a written statement of what is alleged and which
+          ground in article 16.1 is relied on;</p>
+        <p class="p sub1"><span class="mk">(b)</span>give them at least 14 days to reply in writing;</p>
+        <p class="p sub1"><span class="mk">(c)</span>give them an opportunity to be heard, in person, online or in
+          writing as they choose; and</p>
+        <p class="p sub1"><span class="mk">(d)</span>consider the reply before deciding.</p>
+        <p class="p num"><span class="mk">16.7</span>Where the allegation concerns harassment or the safety of another
+          person, the directors may withhold details that would identify a complainant, and may hear the matter in
+          private. They must still give the member enough information to answer the allegation.</p>
+        <p class="p num"><span class="mk">16.8</span>A director who is involved in the matter, or who made the
+          complaint, must not take part in the decision and is not counted for the quorum. A decision to remove needs
+          the agreement of at least two-thirds of the directors entitled to take part.</p>
+        <p class="p num"><span class="mk">16.9</span>A member must not be suspended or removed for—</p>
+        <p class="p sub1"><span class="mk">(a)</span>criticising the directors or the User Group in good faith;</p>
+        <p class="p sub1"><span class="mk">(b)</span>raising a concern in good faith about the User Group's money,
+          governance or conduct, whether internally, with a funder, or with the Wikimedia Foundation; or</p>
+        <p class="p sub1"><span class="mk">(c)</span>exercising any right under this Constitution, including
+          requisitioning a meeting or standing for election.</p>
+        <h4 class="sh">Outcome and appeal</h4>
+        <p class="p num"><span class="mk">16.10</span>After considering the matter, the directors may take no action,
+          give a written warning, impose conditions, suspend the member for up to 12 months, or remove them. The
+          decision must be in writing, with reasons, and given to the member within 14 days.</p>
+        <p class="p num"><span class="mk">16.11</span>The member may appeal to the next general meeting by written
+          notice within 28 days. The meeting may confirm, vary or set aside the decision by ordinary resolution. The
+          suspension continues until the appeal is decided, and the member may address the meeting.</p>
+        <p class="p num"><span class="mk">16.12</span>The directors must keep a record of every decision under this
+          article for at least 7 years, and must treat the papers as confidential. They must report to each annual
+          general meeting the number of suspensions and removals in the year, without naming anyone.</p>
+        <p class="p num"><span class="mk">16.13</span>The directors may refer conduct that may breach the Universal
+          Code of Conduct to the Wikimedia Foundation or to the relevant movement body, and must comply with any
+          decision that body makes.</p>
+      </div>
+    </div>
+    <div class="art" id="a17">
+      <div class="col zh">
+        <h3><span class="anum">17.</span>成員登記冊</h3>
+        <p class="p num"><span class="mk">17.1</span>秘書須備存成員登記冊，列明每名成員的姓名、聯絡資料、獲接納日期，以及任何現行的暫停。</p>
+        <p class="p num"><span class="mk">17.2</span>登記冊只可用於本用戶組的用途，並須按第43.4條的規定交予委員會。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">17.</span>Register of members</h3>
+        <p class="p num"><span class="mk">17.1</span>The secretary keeps a register of members showing each member's
+          name, contact details, the date they were admitted, and any current suspension.</p>
+        <p class="p num"><span class="mk">17.2</span>The register is used only for the User Group's purposes. It must
+          be given to the Committee when article 43.4 requires.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第3部</span>成員大會</div>
+      <div class="en"><span class="kicker">Part 3</span>Members&#x27; meetings</div>
+    </div>
+    <div class="art" id="a18">
+      <div class="col zh">
+        <h3><span class="anum">18.</span>周年成員大會</h3>
+        <p class="p num"><span class="mk">18.1</span>本用戶組須於每年6月30日或之前舉行周年成員大會。</p>
+        <p class="p num"><span class="mk">18.2</span>周年成員大會須 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>接收理事的年度工作報告；</p>
+        <p class="p sub1"><span class="mk">(b)</span>接收第54條所指的年度帳目；</p>
+        <p class="p sub1"><span class="mk">(c)</span>進行第5部所規定應舉行的選舉；</p>
+        <p class="p sub1"><span class="mk">(d)</span>委任下一年度的選舉及監察委員會；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>如第54條有所規定，委任審查人或核數師。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">18.</span>Annual general meeting</h3>
+        <p class="p num"><span class="mk">18.1</span>The User Group must hold an annual general meeting each year, not
+          later than 30 June.</p>
+        <p class="p num"><span class="mk">18.2</span>The annual general meeting must—</p>
+        <p class="p sub1"><span class="mk">(a)</span>receive the directors' report on the year;</p>
+        <p class="p sub1"><span class="mk">(b)</span>receive the annual account under article 54;</p>
+        <p class="p sub1"><span class="mk">(c)</span>hold any election due under Part 5;</p>
+        <p class="p sub1"><span class="mk">(d)</span>appoint the Election and Supervision Committee for the following
+          year; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>appoint the examiner or auditor, if article 54 requires one.</p>
+      </div>
+    </div>
+    <div class="art" id="a19">
+      <div class="col zh">
+        <h3><span class="anum">19.</span>召開其他成員大會</h3>
+        <p class="p num"><span class="mk">19.1</span>理事可隨時召開成員大會。</p>
+        <p class="p num"><span class="mk">19.2</span>如最少10名成員，或五分之一的成員（以較少者為準）以書面提出要求並述明擬處理的事務，理事須召開成員大會，並須於提出要求後8星期內舉行。
+        </p>
+        <p class="p num"><span class="mk">19.3</span>如理事未有在提出要求後3星期內召開，提出要求的成員可自行召開，本用戶組須支付其合理費用。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">19.</span>Calling other general meetings</h3>
+        <p class="p num"><span class="mk">19.1</span>The directors may call a general meeting at any time.</p>
+        <p class="p num"><span class="mk">19.2</span>The directors must call one if at least 10 members, or one-fifth
+          of the members, whichever is fewer, ask for it in writing and state the business. The meeting must be held
+          within 8 weeks of the request.</p>
+        <p class="p num"><span class="mk">19.3</span>If the directors have not called it within 3 weeks of the
+          request, the members who asked may call it themselves, and the User Group must pay their reasonable costs.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a20">
+      <div class="col zh">
+        <h3><span class="anum">20.</span>成員大會的通知</h3>
+        <p class="p num"><span class="mk">20.1</span>周年成員大會的通知期最少21日，其他成員大會最少14日；通知期不包括發出通知當日及大會當日。</p>
+        <p class="p num"><span class="mk">20.2</span>通知須述明 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>日期及時間；</p>
+        <p class="p sub1"><span class="mk">(b)</span>地點、將使用的網上平台，或兩者；</p>
+        <p class="p sub1"><span class="mk">(c)</span>擬處理事務的概略性質；</p>
+        <p class="p sub1"><span class="mk">(d)</span>擬提出的任何特別決議的完整文本；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>成員可根據第26條委任代表。</p>
+        <p class="p num"><span class="mk">20.3</span>如所有有權表決的成員同意，以較短通知期召開的大會仍屬有效。</p>
+        <p class="p num"><span class="mk">20.4</span>如成員因意外而沒有接獲通知，不會使該大會失效。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">20.</span>Notice of general meetings</h3>
+        <p class="p num"><span class="mk">20.1</span>Notice must be at least 21 days for an annual general meeting and
+          at least 14 days for any other general meeting, not counting the day it is sent or the day of the meeting.
+        </p>
+        <p class="p num"><span class="mk">20.2</span>The notice must state—</p>
+        <p class="p sub1"><span class="mk">(a)</span>the date and time;</p>
+        <p class="p sub1"><span class="mk">(b)</span>the place, the online platform to be used, or both;</p>
+        <p class="p sub1"><span class="mk">(c)</span>the general nature of the business;</p>
+        <p class="p sub1"><span class="mk">(d)</span>the full text of any special resolution to be proposed; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>that a member may appoint a proxy under article 26.</p>
+        <p class="p num"><span class="mk">20.3</span>A meeting called at shorter notice is still valid if all the
+          members entitled to vote agree.</p>
+        <p class="p num"><span class="mk">20.4</span>If a member does not receive the notice by accident, that does
+          not invalidate the meeting.</p>
+      </div>
+    </div>
+    <div class="art" id="a21">
+      <div class="col zh">
+        <h3><span class="anum">21.</span>出席及發言</h3>
+        <p class="p num"><span class="mk">21.1</span>凡某人能夠聽取會議事務、向所有出席者發言並作出表決，不論其身在會場或使用通知所指明的平台，即屬出席成員大會。</p>
+        <p class="p num"><span class="mk">21.2</span>出席者是否身處同一地點，並不重要。</p>
+        <p class="p num"><span class="mk">21.3</span>主席可准許非成員出席及發言。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">21.</span>Attending and speaking</h3>
+        <p class="p num"><span class="mk">21.1</span>A person attends a general meeting if they can hear the business,
+          speak to everyone attending, and vote — whether they are in the room or using the platform named in the
+          notice.</p>
+        <p class="p num"><span class="mk">21.2</span>It does not matter whether those attending are in the same place.
+        </p>
+        <p class="p num"><span class="mk">21.3</span>The chairperson may allow a person who is not a member to attend
+          and speak.</p>
+      </div>
+    </div>
+    <div class="art" id="a22">
+      <div class="col zh">
+        <h3><span class="anum">22.</span>法定人數</h3>
+        <p class="p num"><span class="mk">22.1</span>法定人數為5名親身或由代表代為出席的成員，或三分之一的成員（以較少者為準）。</p>
+        <p class="p num"><span class="mk">22.2</span>如在指定開始時間後30分鐘內未達法定人數，大會須延期至理事所定的日期，該日期不得早於7日後或遲於28日後。</p>
+        <p class="p num"><span class="mk">22.3</span>在經延期的大會上，親身或由代表代為出席的成員即構成法定人數，但不得少於3人。</p>
+        <p class="p num"><span class="mk">22.4</span>如未達法定人數，除推選主席及將大會延期外，不得處理任何事務。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">22.</span>Quorum</h3>
+        <p class="p num"><span class="mk">22.1</span>The quorum is 5 members present in person or by proxy, or
+          one-third of the members, whichever is fewer.</p>
+        <p class="p num"><span class="mk">22.2</span>If a quorum is not present within 30 minutes of the start time,
+          the meeting is adjourned to a date the directors set, not less than 7 and not more than 28 days later.</p>
+        <p class="p num"><span class="mk">22.3</span>At the adjourned meeting the members present in person or by
+          proxy are a quorum, but never fewer than 3.</p>
+        <p class="p num"><span class="mk">22.4</span>If there is no quorum, no business may be done except choosing a
+          chairperson and adjourning.</p>
+      </div>
+    </div>
+    <div class="art" id="a23">
+      <div class="col zh">
+        <h3><span class="anum">23.</span>主持</h3>
+        <p class="p num"><span
+            class="mk">23.1</span>成員大會由理事會主席主持。如該人在開始時間後15分鐘仍未出席或不願主持，由在席理事互選一人主持；如無理事願意或在席，由在席成員互選一人主持。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">23.</span>Chairing</h3>
+        <p class="p num"><span class="mk">23.1</span>The chairperson of the board chairs general meetings. If that
+          person is absent 15 minutes after the start time or is unwilling to act, the directors present choose one of
+          themselves; if no director is willing or present, the members present choose one of themselves.</p>
+      </div>
+    </div>
+    <div class="art" id="a24">
+      <div class="col zh">
+        <h3><span class="anum">24.</span>延期</h3>
+        <p class="p num"><span class="mk">24.1</span>如大會同意，或為安全或使事務有秩序地處理而有必要，主席可將已達法定人數的大會延期；如大會作出指示，主席須將大會延期。</p>
+        <p class="p num"><span class="mk">24.2</span>經延期的大會只可處理未完成的事務。如延期30日或以上，須重新發出通知。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">24.</span>Adjournment</h3>
+        <p class="p num"><span class="mk">24.1</span>The chairperson may adjourn a meeting that has a quorum if the
+          meeting agrees, or if it is necessary for safety or orderly business, and must adjourn if the meeting
+          directs.</p>
+        <p class="p num"><span class="mk">24.2</span>Only unfinished business may be dealt with at the adjourned
+          meeting. If it is adjourned for 30 days or more, fresh notice must be given.</p>
+      </div>
+    </div>
+    <div class="art" id="a25">
+      <div class="col zh">
+        <h3><span class="anum">25.</span>表決</h3>
+        <p class="p num"><span class="mk">25.1</span>每名親身出席的成員有一票；每名代表就其所代表的每名成員各有一票。</p>
+        <p class="p num"><span class="mk">25.2</span>表決以舉手方式、網上平台的相應方式進行；如主席決定或任何2名成員要求，則以不記名投票方式進行。</p>
+        <p class="p num"><span class="mk">25.3</span>如票數相同，主席有權投決定票；但就免任理事、暫停或除去成員身分，或解散本用戶組的決議，票數相同即表示該決議不獲通過。</p>
+        <p class="p num"><span class="mk">25.4</span>主席宣布並記入會議紀錄的結果屬確證，除非有成員在會上提出異議。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">25.</span>Voting</h3>
+        <p class="p num"><span class="mk">25.1</span>Each member present in person has one vote; each proxy holder has
+          one vote for each member they represent.</p>
+        <p class="p num"><span class="mk">25.2</span>Voting is by show of hands, by the equivalent on the online
+          platform, or by secret ballot if the chairperson decides or any 2 members ask.</p>
+        <p class="p num"><span class="mk">25.3</span>If the votes are equal, the chairperson has a casting vote —
+          except on a resolution to remove a director, to suspend or remove a member, or to dissolve the User Group,
+          where an equal vote means the resolution is not passed.</p>
+        <p class="p num"><span class="mk">25.4</span>The chairperson's declaration of the result, recorded in the
+          minutes, is conclusive unless a member objects at the meeting.</p>
+      </div>
+    </div>
+    <div class="art" id="a26">
+      <div class="col zh">
+        <h3><span class="anum">26.</span>委任代表</h3>
+        <p class="p num"><span class="mk">26.1</span>成員可藉經認證的書面通知委任另一名成員為代表；該通知須載明該成員、代表及所關乎的大會，並須於大會前最少48小時送達秘書。</p>
+        <p class="p num"><span class="mk">26.2</span>任何成員持有的代表委任不得多於2個。</p>
+        <p class="p num"><span class="mk">26.3</span>如撤銷通知於大會開始前送達秘書，該項委任即被撤銷；如該成員親身表決，該項委任亦自動被撤銷。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">26.</span>Proxies</h3>
+        <p class="p num"><span class="mk">26.1</span>A member may appoint another member as proxy by an authenticated
+          notice in writing that names the member, the proxy and the meeting, and reaches the secretary at least 48
+          hours before the meeting.</p>
+        <p class="p num"><span class="mk">26.2</span>No member may hold more than 2 proxies.</p>
+        <p class="p num"><span class="mk">26.3</span>A proxy may be revoked by notice reaching the secretary before
+          the meeting starts, and is revoked automatically if the member votes in person.</p>
+      </div>
+    </div>
+    <div class="art" id="a27">
+      <div class="col zh">
+        <h3><span class="anum">27.</span>修訂提出的決議</h3>
+        <p class="p num"><span class="mk">27.1</span>如修訂的書面通知於大會前最少48小時送達秘書，而主席合理地認為該修訂並無重大改變該決議的涵蓋範圍，普通決議可經普通決議修訂。
+        </p>
+        <p class="p num"><span class="mk">27.2</span>特別決議只可作文法錯誤或其他無關宏旨的錯誤的修訂。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">27.</span>Amendments to proposed resolutions</h3>
+        <p class="p num"><span class="mk">27.1</span>An ordinary resolution may be amended by ordinary resolution if
+          written notice of the amendment reaches the secretary at least 48 hours before the meeting and, in the
+          chairperson's reasonable opinion, the amendment does not materially change the scope of the resolution.</p>
+        <p class="p num"><span class="mk">27.2</span>A special resolution may be amended only to correct a grammatical
+          or other non-substantive error.</p>
+      </div>
+    </div>
+    <div class="art" id="a28">
+      <div class="col zh">
+        <h3><span class="anum">28.</span>成員書面決議</h3>
+        <p class="p num"><span
+            class="mk">28.1</span>如決議已送交每名有權表決的成員，並給予最少14日（特別決議為21日）回應期，且獲得第2.1條所規定的多數通過，該決議可在不召開會議下通過。</p>
+        <p class="p num"><span class="mk">28.2</span>書面決議只有在參與表決的成員人數達到第22.1條的法定人數時，方屬通過。</p>
+        <p class="p num"><span class="mk">28.3</span>免任理事、暫停或除去成員身分，或解散本用戶組的決議，不得以此方式通過。</p>
+        <p class="p num"><span class="mk">28.4</span>秘書須於7日內向全體成員公布結果。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">28.</span>Written resolutions of members</h3>
+        <p class="p num"><span class="mk">28.1</span>A resolution may be passed without a meeting if it is sent to
+          every member entitled to vote, they are given at least 14 days to respond (21 days for a special
+          resolution), and it receives the majority required by article 2.1.</p>
+        <p class="p num"><span class="mk">28.2</span>A written resolution is passed only if the number of members
+          voting is at least the quorum in article 22.1.</p>
+        <p class="p num"><span class="mk">28.3</span>A resolution to remove a director, to suspend or remove a member,
+          or to dissolve the User Group cannot be passed this way.</p>
+        <p class="p num"><span class="mk">28.4</span>The secretary must publish the result to all members within 7
+          days.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第4部</span>理事</div>
+      <div class="en"><span class="kicker">Part 4</span>Directors</div>
+    </div>
+    <div class="art" id="a29">
+      <div class="col zh">
+        <h3><span class="anum">29.</span>理事會、人數及任期</h3>
+        <p class="p num"><span class="mk">29.1</span>本用戶組由3至5名理事管治，全部由成員選出。理事須為成員。</p>
+        <p class="p num"><span class="mk">29.2</span>理事任期為2年，由其獲選的周年成員大會結束時開始。</p>
+        <p class="p num"><span
+            class="mk">29.3</span>席位分為兩組，人數盡量相等，使每年改選約半數席位。在本《章程》下的首次選舉中，得票較多的候選人屬任期較長的一組；如兩組人數不等，人數較多的一組於首年改選。</p>
+        <p class="p num"><span class="mk">29.4</span>理事任職的屆數不設上限。</p>
+        <p class="p num"><span class="mk">29.5</span>卸任理事可再參選。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">29.</span>The board, its size and terms</h3>
+        <p class="p num"><span class="mk">29.1</span>The User Group is governed by 3 to 5 directors, all elected by
+          the members. A director must be a member.</p>
+        <p class="p num"><span class="mk">29.2</span>A director's term is 2 years, beginning at the close of the
+          annual general meeting at which they are elected.</p>
+        <p class="p num"><span class="mk">29.3</span>The seats are divided into two groups, as equal as possible, so
+          that about half are elected each year. At the first election under this Constitution, the candidates with
+          the most votes take the longer-serving group; where the numbers are unequal, the larger group is elected in
+          the first year.</p>
+        <p class="p num"><span class="mk">29.4</span>There is no limit on the number of terms a director may serve.
+        </p>
+        <p class="p num"><span class="mk">29.5</span>A retiring director may stand again.</p>
+      </div>
+      <div class="note">With only 3 seats, one resignation takes the board below the minimum and article 47.3
+        restricts what it may do. Running at 5 gives room to lose a member without stalling.</div>
+    </div>
+    <div class="art" id="a30">
+      <div class="col zh">
+        <h3><span class="anum">30.</span>理事的權力</h3>
+        <p class="p num"><span class="mk">30.1</span>在本《章程》的規限下，理事管理本用戶組的活動及事務，並可行使其一切權力。</p>
+        <p class="p num"><span class="mk">30.2</span>成員可藉特別決議，指示理事作出或不得作出某指明的行動。該指示不會使已作出的事情失效。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">30.</span>What the directors may do</h3>
+        <p class="p num"><span class="mk">30.1</span>The directors manage the User Group's activities and affairs and
+          may exercise all its powers, subject to this Constitution.</p>
+        <p class="p num"><span class="mk">30.2</span>The members may, by special resolution, direct the directors to
+          take, or not to take, a particular action. The direction does not undo anything already done.</p>
+      </div>
+    </div>
+    <div class="art" id="a31">
+      <div class="col zh">
+        <h3><span class="anum">31.</span>轉授權力及委員會</h3>
+        <p class="p num"><span class="mk">31.1</span>理事可按其所定的條款，將其任何權力轉授予任何人或委員會，並可隨時撤銷或更改該項轉授。</p>
+        <p class="p num"><span class="mk">31.2</span>理事可就委員會的運作制定規則，委員會須予遵守。</p>
+        <p class="p num"><span class="mk">31.3</span>委員會須就其工作向理事報告。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">31.</span>Delegation and committees</h3>
+        <p class="p num"><span class="mk">31.1</span>The directors may delegate any of their powers to a person or a
+          committee, on any terms they set, and may revoke or change the delegation at any time.</p>
+        <p class="p num"><span class="mk">31.2</span>The directors may make rules for how a committee works, and the
+          committee must follow them.</p>
+        <p class="p num"><span class="mk">31.3</span>A committee must report to the directors on what it does.</p>
+      </div>
+    </div>
+    <div class="art" id="a32">
+      <div class="col zh">
+        <h3><span class="anum">32.</span>理事會議</h3>
+        <p class="p num"><span class="mk">32.1</span>理事須每年最少舉行4次會議。</p>
+        <p class="p num"><span class="mk">32.2</span>任何理事均可召開會議，方式是向其他理事發出最少7日的通知，述明日期、時間及地點或平台。如全體理事同意，較短通知期亦已足夠。</p>
+        <p class="p num"><span class="mk">32.3</span>理事可在任何地點，以能夠聽取他人發言及讓他人聽取自己發言的任何方式參與會議。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">32.</span>Directors&#x27; meetings</h3>
+        <p class="p num"><span class="mk">32.1</span>The directors must meet at least 4 times a year.</p>
+        <p class="p num"><span class="mk">32.2</span>Any director may call a meeting by giving the other directors at
+          least 7 days' notice of the date, time and place or platform. Shorter notice is enough if all the directors
+          agree.</p>
+        <p class="p num"><span class="mk">32.3</span>Directors may take part from anywhere, by any means that lets
+          them hear and be heard.</p>
+      </div>
+    </div>
+    <div class="art" id="a33">
+      <div class="col zh">
+        <h3><span class="anum">33.</span>法定人數及主持</h3>
+        <p class="p num"><span class="mk">33.1</span>理事會議的法定人數，為當其時在任理事的過半數，但不得少於2人。</p>
+        <p class="p num"><span class="mk">33.2</span>理事互選一人為主席，並可隨時更換。如主席在開始時間後10分鐘仍未出席或不願主持，由在席理事互選一人主持。</p>
+        <p class="p num"><span class="mk">33.3</span>如票數相同，主席有權投決定票，但主席無權就該事項表決者除外。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">33.</span>Quorum and chairing</h3>
+        <p class="p num"><span class="mk">33.1</span>The quorum for a directors' meeting is a majority of the
+          directors then in office, and never fewer than 2.</p>
+        <p class="p num"><span class="mk">33.2</span>The directors choose one of themselves as chairperson and may
+          replace that person at any time. If the chairperson is not present 10 minutes after the start time or is
+          unwilling to act, the directors present choose one of themselves.</p>
+        <p class="p num"><span class="mk">33.3</span>If the votes are equal, the chairperson has a casting vote,
+          unless the chairperson is not entitled to vote on that matter.</p>
+      </div>
+    </div>
+    <div class="art" id="a34">
+      <div class="col zh">
+        <h3><span class="anum">34.</span>理事如何作出決定</h3>
+        <p class="p num"><span class="mk">34.1</span>理事以兩種方式作出決定：在會議上以過半數票通過，或全體理事在不召開會議下一致同意。</p>
+        <p class="p num"><span
+            class="mk">34.2</span>凡有權就某事項表決的每名理事，均以任何方式向其他理事表示同意，即屬在不召開會議下作出決定。一般做法是由全體該等理事簽署書面決議，或以書面表示同意。</p>
+        <p class="p num"><span class="mk">34.3</span>如有權表決的理事人數不足以構成法定人數，則不得在不召開會議下作出決定。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">34.</span>How the directors make decisions</h3>
+        <p class="p num"><span class="mk">34.1</span>The directors decide things in one of two ways: by a majority
+          vote at a meeting, or by all of them agreeing without a meeting.</p>
+        <p class="p num"><span class="mk">34.2</span>A decision without a meeting is made when every director who
+          could have voted on it tells the others, in any way, that they agree. A written resolution signed or agreed
+          in writing by all of them is the usual form.</p>
+        <p class="p num"><span class="mk">34.3</span>A decision cannot be made without a meeting if the directors who
+          could vote on it would not have been enough for a quorum.</p>
+      </div>
+    </div>
+    <div class="art" id="a35">
+      <div class="col zh">
+        <h3><span class="anum">35.</span>利益衝突</h3>
+        <p class="p num"><span
+            class="mk">35.1</span>如理事在與本用戶組的交易、安排或合約中直接或間接具有個人利害關係，該理事須在該事項獲討論前，向其他理事說明該利害關係的性質及範圍，並須在知悉後盡快作出說明。</p>
+        <p class="p num"><span class="mk">35.2</span>該理事不得就該事項表決，亦不計入該事項的法定人數。違反本條所投的票不獲點算。</p>
+        <p class="p num"><span class="mk">35.3</span>秘書須將每項申報記入會議紀錄及利害關係登記冊。</p>
+        <p class="p num"><span
+            class="mk">35.4</span>本條不適用於：本用戶組就理事貸予本用戶組的款項或理事為本用戶組承擔的義務而給予該理事的保證或彌償；亦不適用於向義工及理事普遍提供、而並無給予理事額外好處的福利安排。
+        </p>
+        <p class="p num"><span class="mk">35.5</span>「交易、安排或合約」包括建議中者。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">35.</span>Conflicts of interest</h3>
+        <p class="p num"><span class="mk">35.1</span>A director who has, directly or indirectly, a personal interest
+          in a transaction, arrangement or contract with the User Group must tell the other directors, before it is
+          discussed, what the interest is and how large it is. They must do this as soon as they know of it.</p>
+        <p class="p num"><span class="mk">35.2</span>That director must not vote on it and is not counted towards the
+          quorum for it. A vote cast in breach of this rule does not count.</p>
+        <p class="p num"><span class="mk">35.3</span>The secretary records every declaration in the minutes and in a
+          register of interests.</p>
+        <p class="p num"><span class="mk">35.4</span>This article does not apply to a security or indemnity the User
+          Group gives a director for money the director has lent it, or for an obligation the director has taken on
+          for it, or to a benefit offered to volunteers and directors generally that gives directors nothing extra.
+        </p>
+        <p class="p num"><span class="mk">35.5</span>"Transaction, arrangement or contract" includes one that is only
+          proposed.</p>
+      </div>
+    </div>
+    <div class="art" id="a36">
+      <div class="col zh">
+        <h3><span class="anum">36.</span>其他職務及與本用戶組的交易</h3>
+        <p class="p num"><span class="mk">36.1</span>理事可在本用戶組擔任其他職務，但除第6條允許者外，不得就該職務收取報酬。</p>
+        <p class="p num"><span class="mk">36.2</span>如理事已遵守第35條，本用戶組與該理事之間的合約，不會僅因該理事有利害關係而無效。</p>
+        <p class="p num"><span class="mk">36.3</span>理事須就其因該合約而獲得的任何利益向本用戶組交代，除非其他理事（在該有利害關係的理事不參與下）已事先為本用戶組的利益批准。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">36.</span>Other roles and dealings with the User Group</h3>
+        <p class="p num"><span class="mk">36.1</span>A director may hold another position in the User Group, but must
+          not be paid for it except as article 6 allows.</p>
+        <p class="p num"><span class="mk">36.2</span>A contract between the User Group and a director is not invalid
+          only because the director is interested in it, if the director has complied with article 35.</p>
+        <p class="p num"><span class="mk">36.3</span>A director must account to the User Group for any profit made
+          from such a contract, unless the other directors, acting without the interested director, approved it in
+          advance in the User Group's interests.</p>
+      </div>
+    </div>
+    <div class="art" id="a37">
+      <div class="col zh">
+        <h3><span class="anum">37.</span>停任理事</h3>
+        <p class="p top">如某人 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>向本用戶組發出書面通知辭職（於送達時或通知所述的較後日期生效）；</p>
+        <p class="p sub1"><span class="mk">(b)</span>去世，或因精神上無行為能力而無法處理自己的事務；</p>
+        <p class="p sub1"><span class="mk">(c)</span>破產，或與其債權人概括地訂立債務償還安排；</p>
+        <p class="p sub1"><span class="mk">(d)</span>在未經理事同意下，缺席超過6個月期間內舉行的所有理事會議；</p>
+        <p class="p sub1"><span class="mk">(e)</span>停止作為成員；</p>
+        <p class="p sub1"><span class="mk">(f)</span>因行為原因在維基媒體項目上被全域封禁；或</p>
+        <p class="p sub1"><span class="mk">(g)</span>經成員的普通決議被免任，</p>
+        <p class="p top">該人即停任理事；如某人 ——</p>
+        <p class="p sub1"><span class="mk">(h)</span>根據第16條被暫停成員身分，該人在同一期間內亦暫停擔任理事，並不計入在任理事人數內。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">37.</span>Ceasing to be a director</h3>
+        <p class="p top">A person stops being a director if they—</p>
+        <p class="p sub1"><span class="mk">(a)</span>resign by written notice to the User Group, taking effect when it
+          is received or on any later date it states;</p>
+        <p class="p sub1"><span class="mk">(b)</span>die, or become unable through mental incapacity to manage their
+          own affairs;</p>
+        <p class="p sub1"><span class="mk">(c)</span>are bankrupt, or make an arrangement with their creditors
+          generally;</p>
+        <p class="p sub1"><span class="mk">(d)</span>miss every directors' meeting held over more than 6 months
+          without the directors' agreement;</p>
+        <p class="p sub1"><span class="mk">(e)</span>stop being a member;</p>
+        <p class="p sub1"><span class="mk">(f)</span>are banned across the Wikimedia projects for conduct reasons;</p>
+        <p class="p sub1"><span class="mk">(g)</span>are removed by ordinary resolution of the members; or</p>
+        <p class="p sub1"><span class="mk">(h)</span>are suspended as a member under article 16, in which case the
+          person is suspended as a director for the same period and does not count towards the number of directors in
+          office.</p>
+      </div>
+    </div>
+    <div class="art" id="a38">
+      <div class="col zh">
+        <h3><span class="anum">38.</span>期中空缺</h3>
+        <p class="p num"><span class="mk">38.1</span>如席位在兩次周年成員大會之間出現空缺，理事可增選願意任職的成員填補，任期至下次周年成員大會為止。</p>
+        <p class="p num"><span class="mk">38.2</span>如超過半數席位懸空，理事或委員會須於8星期內召開成員大會，就所有懸空席位進行補選。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">38.</span>Casual vacancies</h3>
+        <p class="p num"><span class="mk">38.1</span>If a seat becomes vacant between annual general meetings, the
+          directors may co-opt a willing member to fill it until the next annual general meeting.</p>
+        <p class="p num"><span class="mk">38.2</span>If more than half the seats are vacant, the directors or the
+          Committee must call a general meeting within 8 weeks to hold a by-election for all of them.</p>
+      </div>
+    </div>
+    <div class="art" id="a39">
+      <div class="col zh">
+        <h3><span class="anum">39.</span>決定紀錄</h3>
+        <p class="p num"><span class="mk">39.1</span>理事須就其作出的每項決定備存書面紀錄，保存期最少10年。</p>
+        <p class="p num"><span class="mk">39.2</span>只有理事、秘書、經理事授權的人、根據第46條行事的人，或持有法院手令的人，方可查閱、更改、複製或以其他方式使用該等紀錄。</p>
+        <p class="p num"><span class="mk">39.3</span>本條並不影響成員根據第60條享有的權利。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">39.</span>Records of decisions</h3>
+        <p class="p num"><span class="mk">39.1</span>The directors must keep a written record of every decision they
+          make, for at least 10 years.</p>
+        <p class="p num"><span class="mk">39.2</span>Only a director, the secretary, a person the directors authorise,
+          a person acting under article 46, or a person with a court order may see, change, copy or otherwise use
+          those records.</p>
+        <p class="p num"><span class="mk">39.3</span>Nothing in this article affects a member's rights under article
+          60.</p>
+      </div>
+    </div>
+    <div class="art" id="a40">
+      <div class="col zh">
+        <h3><span class="anum">40.</span>作為的有效性</h3>
+        <p class="p top">即使事後發現某理事的委任有欠妥之處、不具備資格、已不再任職，或無權表決，理事會議或委員會的作為仍屬有效。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">40.</span>Validity of acts</h3>
+        <p class="p top">What a directors' meeting or a committee does is valid even if it is later discovered that a
+          director was not properly appointed, was not qualified, had already ceased to hold office, or was not
+          entitled to vote.</p>
+      </div>
+    </div>
+    <div class="art" id="a41">
+      <div class="col zh">
+        <h3><span class="anum">41.</span>其他規則</h3>
+        <p class="p num"><span class="mk">41.1</span>理事可就其本身及任何委員會的運作，以及本用戶組的營運，制定規則。規則可包括投訴程序，以及落實第11.3條的活動行為政策。</p>
+        <p class="p num"><span class="mk">41.2</span>規則不得與本《章程》抵觸；如有抵觸，以本《章程》為準。</p>
+        <p class="p num"><span class="mk">41.3</span>規則須於制定或修改後14日內向成員公布；成員大會可以普通決議取消或修改任何規則。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">41.</span>Further rules</h3>
+        <p class="p num"><span class="mk">41.1</span>The directors may make Rules about how they and any committee
+          work, and about the operation of the User Group. The Rules may include a complaints procedure and an event
+          conduct policy giving effect to article 11.3.</p>
+        <p class="p num"><span class="mk">41.2</span>Rules must not conflict with this Constitution. If they do, this
+          Constitution prevails.</p>
+        <p class="p num"><span class="mk">41.3</span>Rules must be published to the members within 14 days of being
+          made or changed, and a general meeting may cancel or change any Rule by ordinary resolution.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第5部</span>選舉</div>
+      <div class="en"><span class="kicker">Part 5</span>Elections</div>
+    </div>
+    <div class="art" id="a42">
+      <div class="col zh">
+        <h3><span class="anum">42.</span>選舉的舉行時間</h3>
+        <p class="p num"><span class="mk">42.1</span>凡周年成員大會有席位懸空，即須於該大會進行選舉。</p>
+        <p class="p num"><span class="mk">42.2</span>時間表由本條訂明，不取決於理事的任何決定 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>大會前最少30日：向全體成員公布選舉通知、待填補席位及提名截止日期；</p>
+        <p class="p sub1"><span class="mk">(b)</span>大會前最少21日：提名截止；</p>
+        <p class="p sub1"><span class="mk">(c)</span>大會前最少14日：公布候選人名單及其政綱；</p>
+        <p class="p sub1"><span class="mk">(d)</span>於大會舉行時或之前：進行投票。</p>
+        <p class="p num"><span class="mk">42.3</span>成員可藉普通決議押後選舉，但以一次為限，押後期不得超過3個月，且須在決議中述明理由。理事無權自行押後選舉。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">42.</span>When elections are held</h3>
+        <p class="p num"><span class="mk">42.1</span>An election is held at each annual general meeting at which any
+          seat falls vacant.</p>
+        <p class="p num"><span class="mk">42.2</span>The timetable is fixed by this article and does not depend on any
+          decision of the directors—</p>
+        <p class="p sub1"><span class="mk">(a)</span>at least 30 days before the meeting: notice of the election, the
+          seats to be filled and the nomination deadline is published to all members;</p>
+        <p class="p sub1"><span class="mk">(b)</span>at least 21 days before the meeting: nominations close;</p>
+        <p class="p sub1"><span class="mk">(c)</span>at least 14 days before the meeting: the list of candidates and
+          their statements is published;</p>
+        <p class="p sub1"><span class="mk">(d)</span>at or before the meeting: voting takes place.</p>
+        <p class="p num"><span class="mk">42.3</span>The members may postpone an election by ordinary resolution, but
+          only once, by no more than 3 months, and only for a reason stated in the resolution. The directors alone
+          cannot postpone it.</p>
+      </div>
+    </div>
+    <div class="art" id="a43">
+      <div class="col zh">
+        <h3><span class="anum">43.</span>選舉及監察委員會</h3>
+        <p class="p num"><span class="mk">43.1</span>成員須在每年的周年成員大會上，委任由最少2名成員組成的選舉及監察委員會，負責籌辦下一年度的選舉。</p>
+        <p class="p num"><span class="mk">43.2</span>委員會成員 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>須中止非委員會的職務或權力，直至選舉完結；</p>
+        <p class="p sub1"><span class="mk">(b)</span>不得為理事，亦不得參選其所籌辦的選舉；及</p>
+        <p class="p sub1"><span class="mk">(c)</span>須在接受提名前退出委員會，其空缺由其餘成員填補。</p>
+        <p class="p num"><span class="mk">43.3</span>委員會 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>發布第42條的通知並執行有關時間表；</p>
+        <p class="p sub1"><span class="mk">(b)</span>根據第44條裁定參選及投票資格；</p>
+        <p class="p sub1"><span class="mk">(c)</span>接收提名、安排及監督投票、點票及宣布結果；</p>
+        <p class="p sub1"><span class="mk">(d)</span>裁決有關選舉過程的投訴；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>就選舉，以及年內本《章程》有否獲遵守，向周年成員大會提交報告。</p>
+        <p class="p num"><span class="mk">43.4</span>委員會獨立於理事行事。理事須在接獲要求後7日內，向委員會提供成員登記冊、成員聯絡資料及其合理需要的其他事物。</p>
+        <p class="p num"><span class="mk">43.5</span>委員會須互選一名召集人；如委員會意見均分，召集人有權投決定票。</p>
+        <p class="p num"><span class="mk">43.6</span>委員會就資格及選舉過程所作的決定屬最終決定，惟受第45.6條的覆核所規限。</p>
+        <p class="p num"><span class="mk">43.7</span>如未有委任委員會，或委員會無法行事，成員大會須從在席而非候選人的成員中選出選舉主任，該人就該次選舉具有委員會的權力。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">43.</span>Election and Supervision Committee</h3>
+        <p class="p num"><span class="mk">43.1</span>The members appoint an Election and Supervision Committee of at
+          least 2 members at annual general meeting each year, to run the following year's elections.</p>
+        <p class="p num"><span class="mk">43.2</span>A member of the Committee—</p>
+        <p class="p sub1"><span class="mk">(a)</span>must cease to exercise their duties and powers other than those 
+          of the Committee until the election is concluded; and</p>
+        <p class="p sub1"><span class="mk">(b)</span>must not be a director, and must not stand in the election the Committee is running; and</p>
+        <p class="p sub1"><span class="mk">(c)</span>must leave the Committee before accepting nomination, in which
+          case the remaining members fill the seat.</p>
+        <p class="p num"><span class="mk">43.3</span>The Committee—</p>
+        <p class="p sub1"><span class="mk">(a)</span>publishes the notices and runs the timetable in article 42;</p>
+        <p class="p sub1"><span class="mk">(b)</span>decides who is eligible to stand and to vote under article 44;
+        </p>
+        <p class="p sub1"><span class="mk">(c)</span>receives nominations, arranges and supervises the voting, counts
+          the votes and declares the result;</p>
+        <p class="p sub1"><span class="mk">(d)</span>rules on any complaint about the conduct of the election; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>reports to the annual general meeting on the election and on
+          whether this Constitution has been followed during the year.</p>
+        <p class="p num"><span class="mk">43.4</span>The Committee acts independently of the directors. The directors
+          must give it the register of members, members' contact details and anything else it reasonably needs, within
+          7 days of a request.</p>
+        <p class="p num"><span class="mk">43.5</span>The Committee chooses one of its members as convenor, who has a
+          casting vote if the Committee is evenly divided.</p>
+        <p class="p num"><span class="mk">43.6</span>The Committee's decisions on eligibility and on the conduct of
+          the election are final, subject only to review under article 45.6.</p>
+        <p class="p num"><span class="mk">43.7</span>If no Committee is appointed, or it cannot act, the general
+          meeting elects a returning officer from the members present who are not candidates, and that person has the
+          Committee's powers for that election.</p>
+      </div>
+      <div class="note">43.4 matters more than it looks: withholding the membership list is the commonest way an
+        election is quietly frustrated.</div>
+    </div>
+    <div class="art" id="a44">
+      <div class="col zh">
+        <h3><span class="anum">44.</span>投票及參選資格</h3>
+        <p class="p num"><span class="mk">44.1</span>成員如在提名截止前最少30日已獲接納，而其成員身分尚未終止，即可投票。</p>
+        <p class="p num"><span class="mk">44.2</span>成員如符合第44.1條並願意任職，即可參選。根據第16條被暫停成員身分的成員不得參選。</p>
+        <p class="p num"><span class="mk">44.3</span>在該日期後獲接納的成員，可出席大會及發言，但不得在該次選舉中投票，亦不得獲提名。</p>
+        <p class="p num"><span class="mk">44.4</span>如第37條的任何情況適用於某人，該人不得參選。</p>
+        <p class="p num"><span class="mk">44.5</span>每名候選人須在提名截止前，申報其為本用戶組或維基媒體基金會所作的受薪工作、其擔任的其他維基媒體聯屬組織職務，以及任何利益衝突。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">44.</span>Who may vote and who may stand</h3>
+        <p class="p num"><span class="mk">44.1</span>A member may vote if they were admitted at least 30 days before
+          the nomination deadline and their membership has not ended.</p>
+        <p class="p num"><span class="mk">44.2</span>A member may stand if they meet 44.1 and are willing to act. A
+          member who is suspended under article 16 may not stand.</p>
+        <p class="p num"><span class="mk">44.3</span>A person admitted after that date may attend and speak at the
+          meeting but may not vote in that election and may not be nominated.</p>
+        <p class="p num"><span class="mk">44.4</span>A person may not stand if any of the grounds in article 37
+          applies to them.</p>
+        <p class="p num"><span class="mk">44.5</span>Each candidate must declare, before nominations close, any paid
+          work they do for the User Group or the Wikimedia Foundation, any other Wikimedia affiliate role they hold,
+          and any conflict of interest.</p>
+      </div>
+      <div class="note">44.1 and 44.3 are the anti-packing rules: without them an election can be decided by
+        admissions made in the final fortnight.</div>
+    </div>
+    <div class="art" id="a45">
+      <div class="col zh">
+        <h3><span class="anum">45.</span>選舉程序</h3>
+        <p class="p num"><span class="mk">45.1</span>選舉以不記名投票方式進行。</p>
+        <p class="p num"><span
+            class="mk">45.2</span>投票可於大會上進行，或以網上投票方式在不少於7日並於大會結束的期間內進行，或兩者兼用。方式由委員會決定，並隨第42.2(a)條的通知公布。</p>
+        <p class="p num"><span class="mk">45.3</span>每名投票人就每個待填補席位有一票，且不得就同一候選人投多於一票。</p>
+        <p class="p num"><span class="mk">45.4</span>得票最多的候選人當選。如票數相同，須就該等候選人再次投票；如仍相同，由委員會抽籤決定。</p>
+        <p class="p num"><span class="mk">45.5</span>委員會須於大會上宣布結果，並於7日內向成員公布。</p>
+        <p class="p num"><span
+            class="mk">45.6</span>成員可於14日內以書面通知委員會提出質疑。委員會須重新考慮並於14日內回覆。如該成員仍不滿意，成員可根據第19.2條要求召開成員大會覆核該事宜。</p>
+        <p class="p num"><span class="mk">45.7</span>詳細程序（提名表格、候選人政綱、投票平台、點票方法）載於由委員會制定並經成員大會批准的《選舉規則》。《選舉規則》不得與本《章程》抵觸。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">45.</span>How the election is run</h3>
+        <p class="p num"><span class="mk">45.1</span>Voting is by secret ballot.</p>
+        <p class="p num"><span class="mk">45.2</span>Voting may be held at the meeting, online over a period of at
+          least 7 days ending at the meeting, or both. The Committee decides and announces the method with the notice
+          under article 42.2(a).</p>
+        <p class="p num"><span class="mk">45.3</span>Each voter has one vote for each seat to be filled and may not
+          cast more than one vote for any candidate.</p>
+        <p class="p num"><span class="mk">45.4</span>The candidates with the most votes are elected. A tie is resolved
+          by a further ballot between them, and if it remains, by lot drawn by the Committee.</p>
+        <p class="p num"><span class="mk">45.5</span>The Committee declares the result at the meeting and publishes it
+          to the members within 7 days.</p>
+        <p class="p num"><span class="mk">45.6</span>A member may challenge the result by written notice to the
+          Committee within 14 days. The Committee must reconsider and reply within 14 days. If the member is still
+          dissatisfied, members may requisition a general meeting under article 19.2 to review the matter.</p>
+        <p class="p num"><span class="mk">45.7</span>The detailed procedure — nomination form, candidate statements,
+          voting platform, count method — is set out in Election Rules made by the Committee and approved by a general
+          meeting. Election Rules must not conflict with this Constitution.</p>
+      </div>
+    </div>
+    <div class="art" id="a46">
+      <div class="col zh">
+        <h3><span class="anum">46.</span>如選舉未有按時展開</h3>
+        <p class="p num"><span class="mk">46.1</span>如第42.2(a)條所規定的通知未有按期公布，本條即適用。</p>
+        <p class="p num"><span class="mk">46.2</span>籌辦選舉的責任按以下次序自動轉移 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>轉移予委員會，該委員會可自行公布通知及召開周年成員大會；</p>
+        <p class="p sub1"><span class="mk">(b)</span>如未有委員會，或委員會在其後14日內未有行動，轉移予任何3名共同行事的成員，該等成員可公布通知及召開周年成員大會；</p>
+        <p class="p sub1"><span class="mk">(c)</span>如在其後30日內仍無人行動，轉移予由任何3名成員召開的成員大會，該大會可委任選舉主任並訂定新的時間表。</p>
+        <p class="p num"><span
+            class="mk">46.3</span>根據第46.2條行事的人或團體，僅為該目的而具有理事召開會議的權力、取得成員登記冊的權力，以及動用本用戶組不超過港幣2,000元的資金支付有關費用的權力。</p>
+        <p class="p num"><span class="mk">46.4</span>理事不得阻撓根據本條行事的人，並須在接獲要求後7日內交出成員登記冊，以及本用戶組通訊渠道的存取權限。</p>
+        <p class="p num"><span class="mk">46.5</span>如理事無合理辯解而導致或容許第42.2(a)條的期限被錯過，可經普通決議被免任；委員會須就此根據第43.3(e)條作出報告。
+        </p>
+        <p class="p num"><span class="mk">46.6</span>委員會或任何3名成員亦可根據本用戶組的聯屬協議，請求維基媒體基金會的聯屬組織委員會協助。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">46.</span>If the election is not started on time</h3>
+        <p class="p num"><span class="mk">46.1</span>This article applies if the notice required by article 42.2(a)
+          has not been published by the date required.</p>
+        <p class="p num"><span class="mk">46.2</span>The responsibility to run the election passes automatically, in
+          this order—</p>
+        <p class="p sub1"><span class="mk">(a)</span>to the Committee, which may publish the notice and call the
+          annual general meeting itself;</p>
+        <p class="p sub1"><span class="mk">(b)</span>if there is no Committee, or it has not acted within a further 14
+          days, to any 3 members acting together, who may publish the notice and call the annual general meeting;</p>
+        <p class="p sub1"><span class="mk">(c)</span>if nobody has acted within a further 30 days, to any general
+          meeting called by any 3 members, which may appoint a returning officer and set a new timetable.</p>
+        <p class="p num"><span class="mk">46.3</span>A person or group acting under 46.2 has, for that purpose only,
+          the directors' powers to call a meeting, to obtain the register of members, and to spend up to HK$2,000 of
+          the User Group's funds on the costs of doing so.</p>
+        <p class="p num"><span class="mk">46.4</span>The directors must not obstruct a person acting under this
+          article, and must hand over the register of members and access to the User Group's communication channels
+          within 7 days of being asked.</p>
+        <p class="p num"><span class="mk">46.5</span>A director who, without reasonable excuse, causes or allows the
+          deadline in article 42.2(a) to be missed may be removed by ordinary resolution, and the Committee must
+          report on it under article 43.3(e).</p>
+        <p class="p num"><span class="mk">46.6</span>The Committee or any 3 members may also ask the Wikimedia
+          Foundation's Affiliations Committee for assistance under the User Group's affiliation agreement.</p>
+      </div>
+    </div>
+    <div class="art" id="a47">
+      <div class="col zh">
+        <h3><span class="anum">47.</span>候選人不足或沒有候選人</h3>
+        <p class="p num"><span class="mk">47.1</span>如候選人少於席位數目，全體候選人自動當選，餘下席位懸空。</p>
+        <p class="p num"><span class="mk">47.2</span>懸空席位可根據第38.1條填補。</p>
+        <p class="p num"><span class="mk">47.3</span>如理事人數少於3名，理事只可就以下事宜行事 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>保護本用戶組的財產、資金及紀錄；</p>
+        <p class="p sub1"><span class="mk">(b)</span>履行已承擔的義務，包括撥款報告；及</p>
+        <p class="p sub1"><span class="mk">(c)</span>增選理事，或召開成員大會以便成員選出理事。</p>
+        <p class="p num"><span class="mk">47.4</span>如完全沒有候選人，周年成員大會須以普通決議選擇以下其中一項 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>委任任何2名或以上願意任職的成員為第48條所指的看守理事；</p>
+        <p class="p sub1"><span class="mk">(b)</span>根據第56條使本用戶組進入休眠狀態；或</p>
+        <p class="p sub1"><span class="mk">(c)</span>根據第8條解散本用戶組。</p>
+        <p class="p num"><span class="mk">47.5</span>如大會未能達成決定，本用戶組自動進入休眠狀態。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">47.</span>Too few candidates, or none</h3>
+        <p class="p num"><span class="mk">47.1</span>If there are fewer candidates than seats, all the candidates are
+          elected without a vote and the remaining seats stay vacant.</p>
+        <p class="p num"><span class="mk">47.2</span>Vacant seats may be filled under article 38.1.</p>
+        <p class="p num"><span class="mk">47.3</span>If the number of directors falls below 3, the directors may act
+          only to—</p>
+        <p class="p sub1"><span class="mk">(a)</span>protect the User Group's property, funds and records;</p>
+        <p class="p sub1"><span class="mk">(b)</span>meet obligations already entered into, including grant reporting;
+          and</p>
+        <p class="p sub1"><span class="mk">(c)</span>co-opt directors, or call a general meeting so that members can
+          elect them.</p>
+        <p class="p num"><span class="mk">47.4</span>If there are no candidates at all, the annual general meeting
+          must choose one of the following by ordinary resolution—</p>
+        <p class="p sub1"><span class="mk">(a)</span>appoint any 2 or more willing members as caretaker directors
+          under article 48;</p>
+        <p class="p sub1"><span class="mk">(b)</span>place the User Group in dormancy under article 56; or</p>
+        <p class="p sub1"><span class="mk">(c)</span>dissolve the User Group under article 8.</p>
+        <p class="p num"><span class="mk">47.5</span>If the meeting cannot agree, the User Group enters dormancy
+          automatically.</p>
+      </div>
+    </div>
+    <div class="art" id="a48">
+      <div class="col zh">
+        <h3><span class="anum">48.</span>看守理事</h3>
+        <p class="p num"><span class="mk">48.1</span>如理事任期屆滿而未有選出繼任人，該理事繼續留任為<strong>看守理事</strong>，直至選舉舉行為止，但最長不得超過12個月。
+        </p>
+        <p class="p num"><span class="mk">48.2</span>看守理事只可 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>維持本用戶組的日常活動及既有承擔；</p>
+        <p class="p sub1"><span class="mk">(b)</span>保護其資金、財產、紀錄及帳目；</p>
+        <p class="p sub1"><span class="mk">(c)</span>向資助方（包括維基媒體基金會）報告及與其聯絡；</p>
+        <p class="p sub1"><span class="mk">(d)</span>在已獲批准的預算內支出，此外只可支付日常營運開支；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>作出舉行選舉所需的一切事宜。</p>
+        <p class="p num"><span class="mk">48.3</span>看守理事不得 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>申請或接受新的資助，除非為延續既有工作或舉行選舉所需；</p>
+        <p class="p sub1"><span class="mk">(b)</span>訂立任何為期超過6個月或價值超過港幣10,000元的新承擔；</p>
+        <p class="p sub1"><span class="mk">(c)</span>聘用任何人，或更改任何人的薪酬；</p>
+        <p class="p sub1"><span class="mk">(d)</span>接納或除去成員，但按既定準則而無酌情空間者除外；</p>
+        <p class="p sub1"><span class="mk">(e)</span>制定或修改任何規則；或</p>
+        <p class="p sub1"><span class="mk">(f)</span>提出修改本《章程》，但資助方或法律所要求者除外。</p>
+        <p class="p num"><span class="mk">48.4</span>看守理事須每3個月向成員公布簡短報告，說明其工作及選舉進度。</p>
+        <p class="p num"><span class="mk">48.5</span>12個月期滿時，未獲選出的看守理事即卸任，並適用第47.4條。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">48.</span>Caretaker directors</h3>
+        <p class="p num"><span class="mk">48.1</span>If a director's term expires and no successor has been elected,
+          that director continues in office as a <strong>caretaker director</strong> until an election is held, but
+          for no longer than 12 months.</p>
+        <p class="p num"><span class="mk">48.2</span>A caretaker director may only—</p>
+        <p class="p sub1"><span class="mk">(a)</span>keep the User Group's ordinary activities and existing
+          commitments running;</p>
+        <p class="p sub1"><span class="mk">(b)</span>protect its funds, property, records and accounts;</p>
+        <p class="p sub1"><span class="mk">(c)</span>report to and deal with funders, including the Wikimedia
+          Foundation;</p>
+        <p class="p sub1"><span class="mk">(d)</span>spend within a budget already approved, and otherwise only on
+          routine running costs; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>do everything needed to hold the election.</p>
+        <p class="p num"><span class="mk">48.3</span>A caretaker director must not—</p>
+        <p class="p sub1"><span class="mk">(a)</span>apply for or accept new funding, unless it is needed to continue
+          existing work or to hold the election;</p>
+        <p class="p sub1"><span class="mk">(b)</span>enter into any new commitment lasting more than 6 months or worth
+          more than HK$10,000;</p>
+        <p class="p sub1"><span class="mk">(c)</span>employ anyone, or change anyone's pay;</p>
+        <p class="p sub1"><span class="mk">(d)</span>admit or remove members, except by applying the ordinary criteria
+          without discretion;</p>
+        <p class="p sub1"><span class="mk">(e)</span>make or change any Rules; or</p>
+        <p class="p sub1"><span class="mk">(f)</span>propose any change to this Constitution, other than one required
+          by a funder or by law.</p>
+        <p class="p num"><span class="mk">48.4</span>Caretaker directors must publish to the members, every 3 months,
+          a short report on what they have done and on the progress of the election.</p>
+        <p class="p num"><span class="mk">48.5</span>At the end of the 12 months, any caretaker director who has not
+          been elected leaves office, and article 47.4 applies.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第6部</span>款項、財產及帳目</div>
+      <div class="en"><span class="kicker">Part 6</span>Money, property and accounts</div>
+    </div>
+    <div class="art" id="a49">
+      <div class="col zh">
+        <h3><span class="anum">49.</span>並無經常收入</h3>
+        <p class="p num"><span class="mk">49.1</span>本用戶組並無保證或經常性收入。其於任何年度的活動，取決於該年度實際可動用的資金及實物支援。</p>
+        <p class="p num"><span class="mk">49.2</span>本《章程》並不要求本用戶組在資金不足的年度支出款項、推行計劃或維持任何活動水平。</p>
+        <p class="p num"><span class="mk">49.3</span>本部所訂的責任，按第54條的規定，與本用戶組實際處理的資金成比例。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">49.</span>No guaranteed income</h3>
+        <p class="p num"><span class="mk">49.1</span>The User Group has no guaranteed or recurring income. Its
+          activities in any year depend on the funds and in-kind support actually available that year.</p>
+        <p class="p num"><span class="mk">49.2</span>Nothing in this Constitution requires the User Group to spend
+          money, to run a programme, or to maintain any level of activity in a year when funds are not available.</p>
+        <p class="p num"><span class="mk">49.3</span>Obligations under this Part apply in proportion to the funds the
+          User Group actually handles, as set out in article 54.</p>
+      </div>
+    </div>
+    <div class="art" id="a50">
+      <div class="col zh">
+        <h3><span class="anum">50.</span>財政年度及紀錄</h3>
+        <p class="p num"><span class="mk">50.1</span>財政年度為1月1日至12月31日。</p>
+        <p class="p num"><span class="mk">50.2</span>理事須備存紀錄，列明每筆收入及支出的款額及用途，以及本用戶組的資產及負債。紀錄須保存最少7年。</p>
+        <p class="p num"><span class="mk">50.3</span>紀錄須以可完整移交繼任人的形式保存，不得僅存放於個別人士的私人帳戶或裝置內。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">50.</span>Financial year and records</h3>
+        <p class="p num"><span class="mk">50.1</span>The financial year runs from 1 January to 31 December.</p>
+        <p class="p num"><span class="mk">50.2</span>The directors must keep records showing every sum received and
+          spent, what it was for, and what the User Group owns and owes. Records must be kept for at least 7 years.
+        </p>
+        <p class="p num"><span class="mk">50.3</span>Records must be kept in a form that can be handed over to a
+          successor in full, and must not be held only in one person's personal account or device.</p>
+      </div>
+    </div>
+    <div class="art" id="a51">
+      <div class="col zh">
+        <h3><span class="anum">51.</span>款項的存放</h3>
+        <p class="p num"><span class="mk">51.1</span>本用戶組的款項須存放於以其名義開立的帳戶，或由最少2名理事以信託形式為其共同持有的帳戶。</p>
+        <p class="p num"><span class="mk">51.2</span>款項不得存放於個別人士的私人帳戶，但同時符合以下條件者除外 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>無法開立其他帳戶；</p>
+        <p class="p sub1"><span class="mk">(b)</span>存放期不超過6個月；</p>
+        <p class="p sub1"><span class="mk">(c)</span>款額不超過港幣20,000元；</p>
+        <p class="p sub1"><span class="mk">(d)</span>該人已作出書面聲明，述明該款項以信託形式為本用戶組持有，並非其個人財產；及</p>
+        <p class="p sub1"><span class="mk">(e)</span>每月向理事提供結餘報表。</p>
+        <p class="p num"><span class="mk">51.3</span>理事須在每次理事會議上檢視第51.2條所述的安排，並記錄該項檢視。</p>
+        <p class="p num"><span class="mk">51.4</span>持有本用戶組款項的人，須於卸任後或接獲要求後14日內，連同完整報表將款項轉交理事指定的人。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">51.</span>Where money is held</h3>
+        <p class="p num"><span class="mk">51.1</span>The User Group's money must be held in an account opened in its
+          name, or in the joint names of at least 2 directors on trust for it.</p>
+        <p class="p num"><span class="mk">51.2</span>Money must not be held in one person's personal account, except—
+        </p>
+        <p class="p sub1"><span class="mk">(a)</span>where no other account can be opened;</p>
+        <p class="p sub1"><span class="mk">(b)</span>for no longer than 6 months;</p>
+        <p class="p sub1"><span class="mk">(c)</span>up to HK$20,000;</p>
+        <p class="p sub1"><span class="mk">(d)</span>under a written declaration by that person that the money is held
+          on trust for the User Group and is not theirs; and</p>
+        <p class="p sub1"><span class="mk">(e)</span>with a statement of the balance given to the directors every
+          month.</p>
+        <p class="p num"><span class="mk">51.3</span>The directors must review any arrangement under 51.2 at every
+          directors' meeting and record the review.</p>
+        <p class="p num"><span class="mk">51.4</span>A person holding the User Group's money must transfer it, with a
+          full statement, to the persons the directors nominate within 14 days of leaving office or being asked.</p>
+      </div>
+    </div>
+    <div class="art" id="a52">
+      <div class="col zh">
+        <h3><span class="anum">52.</span>撥款及指定用途款項</h3>
+        <p class="p num"><span class="mk">52.1</span>就指明用途給予本用戶組的款項屬指定用途款項，須分開記錄，只可用於該用途，並須按給予者的要求作出報告。</p>
+        <p class="p num"><span class="mk">52.2</span>除非給予者以書面同意，否則指定用途款項不得用於一般營運開支。</p>
+        <p class="p num"><span class="mk">52.3</span>如指定用途款項未有全數動用，或該用途已無法實現，理事須退回未動用款項，或與給予者以書面議定新的用途。</p>
+        <p class="p num"><span class="mk">52.4</span>理事在接受撥款前，須信納本用戶組能以實際可動員的義工，履行該撥款的報告及執行條件。</p>
+        <p class="p num"><span class="mk">52.5</span>如屬推行活動的可行方式，本用戶組可透過財政贊助方接收款項，或要求資助方直接向供應商付款。</p>
+        <p class="p num"><span class="mk">52.6</span>解散時，指定用途款項須<strong>優先</strong>處理：未動用的指定用途款項須退回給予者，而非按第8.3條轉讓。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">52.</span>Grants and restricted funds</h3>
+        <p class="p num"><span class="mk">52.1</span>Money given to the User Group for a stated purpose is a
+          restricted fund. It must be recorded separately, used only for that purpose, and reported on as the giver
+          requires.</p>
+        <p class="p num"><span class="mk">52.2</span>A restricted fund must not be used for general running costs
+          unless the giver agrees in writing.</p>
+        <p class="p num"><span class="mk">52.3</span>If a restricted fund is not fully spent, or its purpose can no
+          longer be carried out, the directors must return the unspent money or agree a new purpose in writing with
+          the giver.</p>
+        <p class="p num"><span class="mk">52.4</span>Before accepting a grant, the directors must satisfy themselves
+          that the User Group can meet the reporting and delivery conditions with the volunteers actually available.
+        </p>
+        <p class="p num"><span class="mk">52.5</span>The User Group may receive funds through a fiscal sponsor, or ask
+          a funder to pay a supplier directly, if that is the practical way to run an activity.</p>
+        <p class="p num"><span class="mk">52.6</span>On dissolution, restricted funds are dealt with
+          <strong>before</strong> anything else: unspent restricted money is returned to the giver rather than
+          transferred under article 8.3.
+        </p>
+      </div>
+    </div>
+    <div class="art" id="a53">
+      <div class="col zh">
+        <h3><span class="anum">53.</span>支出的批准</h3>
+        <p class="p num"><span class="mk">53.1</span>支出須在理事批准的預算內，或另行經理事批准。</p>
+        <p class="p num"><span class="mk">53.2</span>超過港幣2,000元的付款須由2名簽署人簽署，其中一名不得為收款人或與收款人有關連的人。</p>
+        <p class="p num"><span class="mk">53.3</span><strong>理事不得訂立超出本用戶組實際持有的資金，加上已獲書面確認的資助的任何承擔。</strong></p>
+        <p class="p num"><span class="mk">53.4</span>理事如違反第53.3條而使本用戶組承擔責任，就該項承擔無權享有第61條的彌償。</p>
+        <p class="p num"><span class="mk">53.5</span>開支須憑收據並在規則所定限額內方獲付還。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">53.</span>Authorising spending</h3>
+        <p class="p num"><span class="mk">53.1</span>Spending must be within a budget approved by the directors, or
+          separately approved by them.</p>
+        <p class="p num"><span class="mk">53.2</span>Payments over HK$2,000 need 2 signatories, one of whom must not
+          be the person being paid or connected with them.</p>
+        <p class="p num"><span class="mk">53.3</span><strong>The directors must not enter into any commitment that
+            exceeds the funds the User Group actually holds plus funding already confirmed in writing.</strong></p>
+        <p class="p num"><span class="mk">53.4</span>A director who commits the User Group in breach of 53.3 is not
+          entitled to the indemnity in article 61 in respect of that commitment.</p>
+        <p class="p num"><span class="mk">53.5</span>Expenses are reimbursed only on production of receipts and within
+          limits set in the Rules.</p>
+      </div>
+      <div class="note">53.3 and 53.4 together are what actually protects a volunteer who signs something on the User
+        Group's behalf.</div>
+    </div>
+    <div class="art" id="a54">
+      <div class="col zh">
+        <h3><span class="anum">54.</span>年度帳目及審查</h3>
+        <p class="p num"><span class="mk">54.1</span>理事須於每個財政年度結束時編製該年度帳目，並按本條所訂的級別提交周年成員大會。</p>
+        <p class="p num"><span class="mk">54.2</span>級別按該年度的總收入釐定 ——</p>
+        <table class="tbl">
+          <tr>
+            <th>級別</th>
+            <th>年度總收入</th>
+            <th>要求</th>
+          </tr>
+          <tr>
+            <td><strong>甲</strong></td>
+            <td>港幣50,000元或以下</td>
+            <td>收支報表及資產負債清單，由1名並非理事且沒有經手款項的成員覆核。</td>
+          </tr>
+          <tr>
+            <td><strong>乙</strong></td>
+            <td>超過港幣50,000元至500,000元</td>
+            <td>同上報表，並由具會計知識、並非理事的獨立人士審查，並向成員提交報告。</td>
+          </tr>
+          <tr>
+            <td><strong>丙</strong></td>
+            <td>超過港幣500,000元，<strong>或</strong>本用戶組聘用任何僱員，<strong>或</strong>持有超過12個月的租約</td>
+            <td>以應計制編製帳目，並由執業會計師審計。同時適用第57條。</td>
+          </tr>
+        </table>
+        <p class="p num"><span class="mk">54.3</span>如某年度除銀行收費外並無任何收支，理事只須提交由2名理事簽署的相關聲明。</p>
+        <p class="p num"><span class="mk">54.4</span>帳目及任何審查人或核數師報告，須連同周年成員大會的通知送交成員。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">54.</span>Annual account and examination</h3>
+        <p class="p num"><span class="mk">54.1</span>At the end of each financial year the directors must prepare an
+          account of the year and present it to the annual general meeting, at the level set by this article.</p>
+        <p class="p num"><span class="mk">54.2</span>The level depends on total receipts in that year—</p>
+        <table class="tbl">
+          <tr>
+            <th>Level</th>
+            <th>Total receipts</th>
+            <th>What is required</th>
+          </tr>
+          <tr>
+            <td><strong>A</strong></td>
+            <td>HK$50,000 or less</td>
+            <td>A statement of money received and spent, and a list of what the User Group owns and owes. Reviewed by
+              any 1 member who is not a director and did not handle the money.</td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td>Over HK$50,000 up to HK$500,000</td>
+            <td>The same statement, examined by an independent person with accounting knowledge who is not a director,
+               who reports to the members.</td>
+          </tr>
+          <tr>
+            <td><strong>C</strong></td>
+            <td>Over HK$500,000, <strong>or</strong> the User Group employs anyone, <strong>or</strong> it holds a
+              lease of more than 12 months</td>
+            <td>Accounts on an accruals basis, audited by a practising certified public accountant. Article 57 also
+              applies.</td>
+          </tr>
+        </table>
+        <p class="p num"><span class="mk">54.3</span>If there were no receipts and no payments in a year other than
+          bank charges, the directors need only present a statement to that effect signed by 2 directors.</p>
+        <p class="p num"><span class="mk">54.4</span>The account, and any examiner's or auditor's report, must be sent
+          to the members with the notice of the annual general meeting.</p>
+      </div>
+    </div>
+    <div class="art" id="a55">
+      <div class="col zh">
+        <h3><span class="anum">55.</span>財產、合約及簽署</h3>
+        <p class="p num"><span class="mk">55.1</span>本用戶組並非獨立法人。其財產由理事或由理事委任的受託人<strong>以信託形式為本用戶組持有</strong>，並只可用於其宗旨。
+        </p>
+        <p class="p num"><span class="mk">55.2</span>根據第55.1條持有財產的人於卸任時，須將其為本用戶組持有的一切移交繼任人。</p>
+        <p class="p num"><span class="mk">55.3</span>只有經理事決定授權的人，方可代本用戶組訂立合約，並須遵守理事所定的限制。</p>
+        <p class="p num"><span class="mk">55.4</span>憑上述授權簽署的人，是以本用戶組的代理人身分簽署，並有權享有第61條的彌償。</p>
+        <p class="p num"><span class="mk">55.5</span>文件須由2名理事，或由1名理事及秘書簽署。本用戶組並無法團印章。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">55.</span>Property, contracts and signing</h3>
+        <p class="p num"><span class="mk">55.1</span>The User Group has no separate legal personality. Its property is
+          held by the directors, or by trustees the directors appoint, <strong>on trust for the User Group</strong>,
+          and may be used only for its objects.</p>
+        <p class="p num"><span class="mk">55.2</span>A person holding property under 55.1 must transfer everything
+          they hold for the User Group to their successor when they leave office.</p>
+        <p class="p num"><span class="mk">55.3</span>A contract may be entered into for the User Group only by a
+          person authorised by a decision of the directors, and only within the limits the directors set.</p>
+        <p class="p num"><span class="mk">55.4</span>A person who signs with that authority signs as the User Group's
+          agent and is entitled to the indemnity in article 61.</p>
+        <p class="p num"><span class="mk">55.5</span>Documents are signed by 2 directors, or by 1 director and the
+          secretary. The User Group does not have a common seal.</p>
+      </div>
+    </div>
+    <div class="art" id="a56">
+      <div class="col zh">
+        <h3><span class="anum">56.</span>休眠狀態</h3>
+        <p class="p num"><span class="mk">56.1</span>如成員議決，或根據第47.5條自動生效，本用戶組即進入休眠狀態。</p>
+        <p class="p num"><span class="mk">56.2</span>在休眠期間 ——</p>
+        <p class="p sub1"><span class="mk">(a)</span>最少2名成員擔任保管人，持有資金、紀錄、帳目及網上帳戶憑證；</p>
+        <p class="p sub1"><span class="mk">(b)</span>不得展開新活動或接受新資助，但為舉行選舉或完成既有撥款者除外；</p>
+        <p class="p sub1"><span class="mk">(c)</span>申報要求為第54.3條所述的聲明；及</p>
+        <p class="p sub1"><span class="mk">(d)</span>保管人須最少每12個月按第5部嘗試舉行選舉一次，並公布該嘗試及其結果。</p>
+        <p class="p num"><span class="mk">56.3</span>休眠狀態於按第5部選出理事時終止。</p>
+        <p class="p num"><span
+            class="mk">56.4</span>如連續2年休眠而選舉均未能成功，保管人須召開成員大會，按第8條解散本用戶組。如該大會無法舉行，或兩次均未達法定人數，保管人須按第8條處理資金，猶如解散決議已獲通過一樣，並須向成員及維基媒體基金會報告其處理情況。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">56.</span>Dormancy</h3>
+        <p class="p num"><span class="mk">56.1</span>The User Group enters dormancy if the members resolve that it
+          should, or automatically under article 47.5.</p>
+        <p class="p num"><span class="mk">56.2</span>During dormancy—</p>
+        <p class="p sub1"><span class="mk">(a)</span>at least 2 members act as custodians, holding the funds, records,
+          accounts and online credentials;</p>
+        <p class="p sub1"><span class="mk">(b)</span>no new activities are undertaken and no new funding is accepted,
+          except to hold an election or to close out an existing grant;</p>
+        <p class="p sub1"><span class="mk">(c)</span>the reporting requirement is the statement in article 54.3; and
+        </p>
+        <p class="p sub1"><span class="mk">(d)</span>the custodians must attempt an election under Part 5 at least
+          once every 12 months, and must publish the attempt and its outcome.</p>
+        <p class="p num"><span class="mk">56.3</span>Dormancy ends when directors are elected under Part 5.</p>
+        <p class="p num"><span class="mk">56.4</span>If no election succeeds in 2 consecutive years of dormancy, the
+          custodians must call a general meeting to dissolve the User Group under article 8. If that meeting cannot be
+          held, or is inquorate twice, the custodians must deal with the funds under article 8 as if a dissolution
+          resolution had been passed, and must report what they have done to the members and to the Wikimedia
+          Foundation.</p>
+      </div>
+    </div>
+    <div class="art" id="a57">
+      <div class="col zh">
+        <h3><span class="anum">57.</span>規模增長時的處理</h3>
+        <p class="p num"><span class="mk">57.1</span>如本用戶組在任何財政年度達到第54.2條的丙級，理事須在下次周年成員大會上，提出應否註冊為擔保有限公司的議題。</p>
+        <p class="p num"><span class="mk">57.2</span>理事須向成員提交書面評估，說明有關費用、責任，以及對個人法律責任的影響。</p>
+        <p class="p num"><span class="mk">57.3</span>該大會以普通決議作出決定。如決定註冊成立法團，理事須以本《章程》為基礎擬備章程細則，並提交成員大會通過。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">57.</span>Outgrowing this Constitution</h3>
+        <p class="p num"><span class="mk">57.1</span>If in any financial year the User Group reaches Level C in
+          article 54.2, the directors must put to the next annual general meeting the question whether it should be
+          incorporated as a company limited by guarantee.</p>
+        <p class="p num"><span class="mk">57.2</span>The directors must give the members a written assessment of the
+          costs, the obligations and the effect on personal liability.</p>
+        <p class="p num"><span class="mk">57.3</span>The meeting decides by ordinary resolution. If it decides to
+          incorporate, the directors must prepare articles of association based on this Constitution and put them to a
+          general meeting.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part">
+    <div class="part-head">
+      <div class="zh"><span class="kicker">第7部</span>其他規則</div>
+      <div class="en"><span class="kicker">Part 7</span>Other rules</div>
+    </div>
+    <div class="art" id="a58">
+      <div class="col zh">
+        <h3><span class="anum">58.</span>秘書</h3>
+        <p class="p num"><span class="mk">58.1</span>理事可按其認為合適的條款委任秘書，並可免任秘書。</p>
+        <p class="p num"><span class="mk">58.2</span>秘書須備存成員登記冊、利害關係登記冊、會議紀錄及第39條所指的紀錄，發出本《章程》所規定的通知，並執行第15.3條的周年確認程序。
+        </p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">58.</span>Secretary</h3>
+        <p class="p num"><span class="mk">58.1</span>The directors appoint a secretary on the terms they think fit,
+          and may remove the secretary.</p>
+        <p class="p num"><span class="mk">58.2</span>The secretary keeps the register of members, the register of
+          interests, the minutes of meetings and the records under article 39, sends the notices this Constitution
+          requires, and carries out the annual confirmation under article 15.3.</p>
+      </div>
+    </div>
+    <div class="art" id="a59">
+      <div class="col zh">
+        <h3><span class="anum">59.</span>通知的發送方式</h3>
+        <p class="p num"><span
+            class="mk">59.1</span>由本用戶組發出或向本用戶組發出的任何東西，可專人送遞、以郵遞方式寄往最後向秘書提供的地址、以電郵發送至最後向秘書提供的電郵地址，或（如成員已同意）張貼於本用戶組的官方頁面或郵寄名單。
+        </p>
+        <p class="p num"><span class="mk">59.2</span>以電郵發送或於網上張貼的通知，當作於發送或張貼當日送達；以郵遞發送的通知，當作於投寄後2日送達。</p>
+        <p class="p num"><span class="mk">59.3</span>每名成員須向秘書提供並更新有效的郵寄地址或電郵地址。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">59.</span>How notices are sent</h3>
+        <p class="p num"><span class="mk">59.1</span>Anything sent by or to the User Group may be sent by hand, by
+          post to the last address given to the secretary, by email to the last email address given to the secretary,
+          or by posting it on the User Group's official page or mailing list if the member has agreed to that.</p>
+        <p class="p num"><span class="mk">59.2</span>A notice sent by email or posted online counts as received on the
+          day it is sent or posted; one sent by post counts as received 2 days after posting.</p>
+        <p class="p num"><span class="mk">59.3</span>Each member must keep the secretary informed of a current postal
+          or email address.</p>
+      </div>
+    </div>
+    <div class="art" id="a60">
+      <div class="col zh">
+        <h3><span class="anum">60.</span>成員可查閱的資料</h3>
+        <p class="p top">成員可在發出合理通知後，查閱成員大會的會議紀錄、成員登記冊、利害關係登記冊、年度帳目及規則。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">60.</span>Information for members</h3>
+        <p class="p top">On reasonable notice, any member may see the minutes of general meetings, the register of
+          members, the register of interests, the annual account, and the Rules.</p>
+      </div>
+    </div>
+    <div class="art" id="a61">
+      <div class="col zh">
+        <h3><span class="anum">61.</span>對理事及義工的保障</h3>
+        <p class="p num"><span class="mk">61.1</span>本用戶組須動用其資金，就理事、幹事或義工在真誠地及在其權限範圍內為本用戶組行事時恰當地招致的任何法律責任、損失或開支，向該人作出彌償。
+        </p>
+        <p class="p num"><span class="mk">61.2</span>上述彌償不涵蓋因欺詐、不誠實、故意的不當行為、明知而違反本《章程》，或違反第53.3條而作出的承擔所引致的法律責任。</p>
+        <p class="p num"><span class="mk">61.3</span>上述彌償以本用戶組實際擁有的資金為限，並不使成員負有個人分擔的責任。</p>
+        <p class="p num"><span class="mk">61.4</span>理事可由本用戶組支付費用，就相同風險投購保險。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">61.</span>Protection for directors and volunteers</h3>
+        <p class="p num"><span class="mk">61.1</span>The User Group must use its funds to indemnify a director,
+          officer or volunteer against any liability, loss or expense they properly incur while acting for the User
+          Group in good faith and within their authority.</p>
+        <p class="p num"><span class="mk">61.2</span>The indemnity does not cover liability arising from fraud,
+          dishonesty, wilful misconduct, a knowing breach of this Constitution, or a commitment made in breach of
+          article 53.3.</p>
+        <p class="p num"><span class="mk">61.3</span>The indemnity is limited to the funds the User Group actually
+          has. It does not make members personally liable to contribute.</p>
+        <p class="p num"><span class="mk">61.4</span>The directors may buy insurance, at the User Group's expense,
+          covering the same risks.</p>
+      </div>
+    </div>
+    <div class="art" id="a62">
+      <div class="col zh">
+        <h3><span class="anum">62.</span>爭議</h3>
+        <p class="p num"><span class="mk">62.1</span>有關本《章程》的涵義或適用的爭議，須先交由理事處理，理事須於30日內作出決定。</p>
+        <p class="p num"><span class="mk">62.2</span>如任何一方不滿意，該爭議須交由成員大會處理。</p>
+        <p class="p num"><span class="mk">62.3</span>如仍未解決，各方須先嘗試調解，然後方可採取其他步驟。任何一方均可請求維基媒體基金會的聯屬組織委員會協助。</p>
+        <p class="p num"><span class="mk">62.4</span>本條不適用於根據第16條作出的決定；該等決定按第16.11條上訴。</p>
+      </div>
+      <div class="col en">
+        <h3><span class="anum">62.</span>Disputes</h3>
+        <p class="p num"><span class="mk">62.1</span>A dispute about the meaning or application of this Constitution
+          goes first to the directors, who must decide within 30 days.</p>
+        <p class="p num"><span class="mk">62.2</span>If a party is dissatisfied, the dispute goes to a general
+          meeting.</p>
+        <p class="p num"><span class="mk">62.3</span>If it is still unresolved, the parties must try mediation before
+          taking any other step. Either party may ask the Wikimedia Foundation's Affiliations Committee to help.</p>
+        <p class="p num"><span class="mk">62.4</span>This article does not apply to a decision under article 16, which
+          is appealed under article 16.11.</p>
+      </div>
+    </div>
+  </section>
+  <section class="part appendix">
+    <div class="part-head">
+      <div class="zh">附錄甲 — 快速索引</div>
+      <div class="en">Appendix A — Quick index</div>
+    </div>
+    <div class="art">
+      <div class="flat">
+        <p class="p top">Adjournment 24 · Annual confirmation of membership 15.3 · Annual general meeting 18 · Appeals
+          12.5, 16.11, 45.6 · Auditor 54 · Bank account 51 · Budget 53 · Candidates 44, 45 · Caretaker directors 48 ·
+          Casting vote 25.3, 33.3, 43.5 · Code of Conduct 2.1, 11.3 · Committees 31 · Conflicts of interest 35, 36,
+          11.3(f) · Custodians 56 · Directors' meetings 32–34 · Dissolution 8, 56.4 · Dormancy 56 · Elections 42–48 ·
+          Eligibility for membership 11 · Expenses 6.1(b), 53.5 · Global ban 2.1, 11.2(a) · Grants 52 · Harassment
+          11.3(c), 16.1(b), 16.7 · Indemnity 61 · Incorporation 57 · Notices 20, 59 · Objects 3 · Probationary
+          membership 12.6 · Protection for good-faith criticism 16.9 · Proxies 26 · Quorum (members) 22 · Quorum
+          (directors) 33.1 · Records 39, 50 · Register of members 17 · Removal of a director 37(g) · Removal of a
+          member 16 · Restricted funds 52 · Rules 41 · Secretary 58 · Signing documents 55.5 · Special resolution 2.1
+          · Subscriptions 14 · Suspension 16.3–16.5 · Voting 25, 45 · Written resolutions 28, 34.2</p>
+      </div>
+    </div>
+  </section>
+  </div>
+</body>
+
+</html>
